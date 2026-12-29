@@ -196,6 +196,7 @@ b.onclick=()=>set(!n.classList.contains('on'));n.onclick=e=>{if(e.target.closest
 addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
 
 // EP se přehrává místo obalu, YouTube se načte až po kliknutí na skladbu
+let hraje=null;
 const obal=document.getElementById('obal'),skladby=[...document.querySelectorAll('[data-od]')];
 document.addEventListener('click',e=>{
 const t=e.target.closest('[data-od]');if(!t||e.metaKey||e.ctrlKey||e.shiftKey)return;
@@ -203,12 +204,16 @@ e.preventDefault();
 const f=document.createElement('iframe');
 f.src='https://www.youtube-nocookie.com/embed/10xML7z1EeA?autoplay=1&rel=0&playsinline=1&enablejsapi=1&start='+t.dataset.od;
 f.title='EP Na Prahu New Orleans';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
-obal.replaceChildren(f);skladby.forEach(a=>a.toggleAttribute('aria-current',a===t));ztis(f);
+poslouchej(f);obal.replaceChildren(f);skladby.forEach(a=>a.toggleAttribute('aria-current',a===t));ztis(f);
 if(innerWidth<821)obal.scrollIntoView({block:'center'})
 });
 // když se pustí jedno video, ostatní se zastaví
 const ztis=krome=>document.querySelectorAll('iframe').forEach(f=>{if(f!==krome)f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','https://www.youtube-nocookie.com')});
-addEventListener('blur',()=>setTimeout(()=>{const f=document.activeElement;if(f&&f.tagName==='IFRAME')ztis(f)}));
+const YT='https://www.youtube-nocookie.com',poslouchej=f=>f.addEventListener('load',()=>f.contentWindow.postMessage('{"event":"listening","id":1}',YT));
+document.querySelectorAll('[data-video]').forEach(poslouchej);
+addEventListener('message',e=>{if(e.origin!==YT)return;let d;try{d=JSON.parse(e.data)}catch{return}
+if(d.info&&d.info.playerState===1){const f=[...document.querySelectorAll('iframe')].find(f=>f.contentWindow===e.source);if(f&&hraje!==f){hraje=f;ztis(f)}}
+else if(d.info&&d.info.playerState===2&&hraje&&hraje.contentWindow===e.source)hraje=null});
 // menu zůstává nahoře, logo se při posunu zmenší
 const hlava=document.querySelector('header'),posun=()=>hlava.classList.toggle('mala',scrollY>90);
 addEventListener('scroll',posun,{passive:true});posun();
