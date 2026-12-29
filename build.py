@@ -165,13 +165,12 @@ stranka('o-nas/','O kapele, Záhumení Street Band z Hvozdné','Jak vznikla dixi
 <h2>Kdo hraje</h2>
 <ul>{''.join(f'<li><a href="{{R}}o-nas/{c["slug"]}/"><img loading="lazy" src="{{R}}img/{c["slug"]}.jpg" width="1000" height="1500" alt="{A(c["jmeno"])}"><strong>{E(c["jmeno"])}</strong> <span>{E(c["nastroj"])}</span></a></li>' for c in CLEN)}</ul>
 </section>''')
-for i,c in enumerate(CLEN):
-    n=CLEN[(i+1)%len(CLEN)];p=CLEN[i-1]
+for c in CLEN:
     stranka(f'o-nas/{c["slug"]}/',f'{c["jmeno"]}, {c["nastroj"]}',f'{c["jmeno"]} ({c["nastroj"]}) ze Záhumení Street Band: jak se dostal k nástroji, co rád hraje a na který koncert vzpomíná.',f'''<article class="clen">
 <img src="{{R}}img/{c['slug']}.jpg" width="1000" height="1500" alt="{A(c['jmeno'])}, {A(c['nastroj'])}"{' class="sirsi"' if c['slug']=='jaroslav-derka' else ''}>
 <div><p class="nastroj">{E(c['nastroj'][0].upper()+c['nastroj'][1:])}</p><h1>{E(c['jmeno'])}</h1>
 {''.join(f'<h2>{E(q["o"])}</h2><p>{E(q["r"])}</p>' for q in c['odpovedi'])}
-<nav class="vedle" aria-label="Další členové"><a href="{{R}}o-nas/{p['slug']}/">{E(p['jmeno'])}</a><a href="{{R}}o-nas/{n['slug']}/">{E(n['jmeno'])}</a><a href="{{R}}o-nas/#clenove">Celá kapela</a></nav></div>
+<p class="vedle"><a href="{{R}}o-nas/#clenove">Zpět na seznam členů</a></p></div>
 </article>''',sekce='o-nas/',obraz=f'img/{c["slug"]}.jpg')
 
 # --- repertoár
