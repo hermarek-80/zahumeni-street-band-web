@@ -217,9 +217,9 @@ stranka('pro-poradatele/','Pro pořadatele, dixieland na vaši akci','Dixielando
 <dt>Zvuk</dt><dd>Ozvučení umíme zajistit sami. Když máte vlastního zvukaře, stačí nám tři mikrofony na zpěv a tři odposlechy podle stage plánu.</dd>
 <dt>Kde jsme hráli</dt><dd>Sono Centrum Brno, Parkhotel Plzeň, Galerie Portheimka v Praze, Městské divadlo Zlín, Kongresové centrum Zlín, FEDO Zlín, Barum Czech Rally Zlín, Otevírání pramenů Luhačovice, Valašské záření Vsetín. <a href="{{R}}kdy-hrajeme/">Přehled koncertů</a></dd></dl></section>
 <section class="stahnout"><h2>Ke stažení</h2><ul>
-<li><a href="{{R}}soubory/stage-plan-zsb-2026.pdf"{VEN}>Stage plán pro zvukaře</a><span>PDF, A4</span></li>
-<li><a href="https://drive.google.com/drive/folders/1yerjWkvu9x0QzGDzNB2KGl9AsWBo8WBE?usp=sharing"{VEN}>Fotky do tisku</a><span>složka na Google Disku</span></li>
-<li><a href="https://drive.google.com/drive/folders/1krxPISIWcUtWBqLEAdXEu13V9wKZUXGO?usp=sharing"{VEN}>Logo na plakáty</a><span>složka na Google Disku</span></li></ul></section>''')
+<li><a href="https://drive.google.com/drive/folders/1krxPISIWcUtWBqLEAdXEu13V9wKZUXGO?usp=sharing"{VEN}>Logo kapely</a><span>složka na Google Disku</span></li>
+<li><a href="https://drive.google.com/drive/folders/1yerjWkvu9x0QzGDzNB2KGl9AsWBo8WBE?usp=sharing"{VEN}>Promo fotky kapely</a><span>složka na Google Disku</span></li>
+<li><a href="{{R}}soubory/stage-plan-zsb-2026.pdf"{VEN}>Stage plán pro zvukaře</a><span>PDF, A4</span></li></ul></section>''')
 
 # --- kontakt
 stranka('kontakt/','Kontakt, Záhumení Street Band','Kontakt na manažera kapely Záhumení Street Band: Marek Herman, 777 574 679, info@zahumenistreetband.cz.',f'''<section class="kon"><h1>Kontakt</h1>
