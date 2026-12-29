@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Zahumeni Street Band//CS
+BEGIN:VEVENT
+UID:zahumeni-street-band-v-zelenacove-sope@zahumenistreetband.cz
+DTSTAMP:20261229T120000Z
+DTSTART;TZID=Europe/Prague:20270128T190000
+DURATION:PT2H
+SUMMARY:Záhumení Street Band: Zelenáčova šopa
+LOCATION:Zlín
+URL:https://zahumenistreetband.cz/event/zahumeni-street-band-v-zelenacove-sope/
+END:VEVENT
+END:VCALENDAR

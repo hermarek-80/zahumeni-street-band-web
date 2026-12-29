@@ -1,0 +1,62 @@
+# vygenerováno skriptem build.py
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+Options -Indexes
+AddType text/calendar .ics
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/jpeg "access plus 1 month"
+ExpiresByType image/svg+xml "access plus 1 month"
+ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+# staré adresy
+Redirect 301 /event/yeah-rockchester-2017/ /kdy-hrajeme/
+Redirect 301 /event/slavnostni-otevirani-slunecnich-lazni/ /kdy-hrajeme/
+Redirect 301 /event/this-is-a-past-event-in-2013/ /kdy-hrajeme/
+Redirect 301 /event/kolonadni-koncert-luhacovice/ /kdy-hrajeme/
+Redirect 301 /event/podhostynsky-festival-jidla-2024/ /kdy-hrajeme/
+Redirect 301 /event/valasske-zareni-2024/ /kdy-hrajeme/
+Redirect 301 /event/nase-obec-nase-radost/ /kdy-hrajeme/
+Redirect 301 /event/slavnostni-setkani-obce-ke-vzniku-cr/ /kdy-hrajeme/
+Redirect 301 /event/posledni-lec/ /kdy-hrajeme/
+Redirect 301 /event/koncert-v-kavarne-tovarne/ /kdy-hrajeme/
+Redirect 301 /event/mikulassky-jarmark/ /kdy-hrajeme/
+Redirect 301 /event/soukroma-oslava/ /kdy-hrajeme/
+Redirect 301 /event/soukroma-oslava-2/ /kdy-hrajeme/
+Redirect 301 /event/tradicni-lidova-pout/ /kdy-hrajeme/
+Redirect 301 /event/soukroma-oslava-3/ /kdy-hrajeme/
+Redirect 301 /event/paleni-carodejnic-u-zs-stipa/ /kdy-hrajeme/
+Redirect 301 /event/80-let-osvobozeni-mesta-zlina/ /kdy-hrajeme/
+Redirect 301 /event/soukroma-oslava-4/ /kdy-hrajeme/
+Redirect 301 /event/otevirani-pramenu/ /kdy-hrajeme/
+Redirect 301 /event/hospudka-na-mostarne/ /kdy-hrajeme/
+Redirect 301 /event/sraz-veteranu/ /kdy-hrajeme/
+Redirect 301 /event/oslava-vyroci-50-let-knezstvi-o-frantiska/ /kdy-hrajeme/
+Redirect 301 /event/pomahejme-spolecne/ /kdy-hrajeme/
+Redirect 301 /event/soukroma-akce-svatba/ /kdy-hrajeme/
+Redirect 301 /event/koncert-vdo-zlin/ /kdy-hrajeme/
+Redirect 301 /event/kvasicka-pout/ /kdy-hrajeme/
+Redirect 301 /event/adventni-zlin/ /kdy-hrajeme/
+Redirect 301 /event/25-let-zlinskeho-kraje/ /kdy-hrajeme/
+Redirect 301 /event/soukroma-oslava-5/ /kdy-hrajeme/
+Redirect 301 /event/svatba/ /kdy-hrajeme/
+Redirect 301 /event/hospudka-na-mostarne-2/ /kdy-hrajeme/
+Redirect 301 /event/soukroma-oslava-6/ /kdy-hrajeme/
+Redirect 301 /event/soukroma-akce/ /kdy-hrajeme/
+Redirect 301 /event/chute-zlinskeho-kraje/ /kdy-hrajeme/
+Redirect 301 /event/soukroma-akce-2/ /kdy-hrajeme/
+Redirect 301 /event/firemni-akce/ /kdy-hrajeme/
+Redirect 301 /event/115-vyroci-vysveceni-kostela/ /kdy-hrajeme/
+Redirect 301 /event/slavnostni-zasedani-zastupitelstva/ /kdy-hrajeme/
+Redirect 301 /event/kristian-sebek-a-slawinski-orchestra-na-turne-2/ /event/kristian-sebek-a-slawinski-orchestra-na-turne/
+Redirect 301 /event/kristian-sebek-a-slawinski-orchestra-na-turne-3/ /event/kristian-sebek-a-slawinski-orchestra-na-turne/
+Redirect 301 /event/kristian-sebek-a-slawinski-orchestra-na-turne-4/ /event/kristian-sebek-a-slawinski-orchestra-na-turne/
+Redirect 301 /event/kristian-sebek-a-slawinski-orchestra-na-turne-5/ /event/kristian-sebek-a-slawinski-orchestra-na-turne/
+Redirect 301 /event/vsesvatsky-jarmark/ /kdy-hrajeme/
+Redirect 301 /event/80-let-sdom-zlin/ /kdy-hrajeme/
+RedirectMatch 301 ^/event/?$ /kdy-hrajeme/
+RedirectMatch 301 ^/(upcoming-events|past-events)/?$ /kdy-hrajeme/
+RedirectMatch 301 ^/photo-album/?$ /videos/#fotky
+RedirectMatch 301 ^/clenove/?$ /o-nas/#clenove
+# zbytky ukázkového obsahu staré šablony
+RedirectMatch 410 ^/(blog|my-account|news-[234]-columns|20(13|14)/.*)/?$

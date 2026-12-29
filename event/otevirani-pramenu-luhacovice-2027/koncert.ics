@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Zahumeni Street Band//CS
+BEGIN:VEVENT
+UID:otevirani-pramenu-luhacovice-2027@zahumenistreetband.cz
+DTSTAMP:20261229T120000Z
+DTSTART;TZID=Europe/Prague:20270508T100000
+DURATION:PT2H
+SUMMARY:Záhumení Street Band: Otevírání pramenů
+LOCATION:Luhačovice
+URL:https://zahumenistreetband.cz/event/otevirani-pramenu-luhacovice-2027/
+END:VEVENT
+END:VCALENDAR
