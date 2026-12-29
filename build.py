@@ -130,8 +130,8 @@ for k in K:
         (p/'koncert.ics').write_text('\r\n'.join(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Zahumeni Street Band//CS','BEGIN:VEVENT',f"UID:{k['detail']}@zahumenistreetband.cz",f"DTSTAMP:20261229T120000Z",c]+(['DURATION:PT2H'] if od else [])+[f"SUMMARY:Záhumení Street Band: {k['nazev']}",'LOCATION:'+k['misto'].replace(',','\\,'),f"URL:{WEB}event/{k['detail']}/",'END:VEVENT','END:VCALENDAR',''],),'utf-8')
         ics=f'<a class="jenbud" href="koncert.ics">Přidat do kalendáře</a>'
     al=''
-    for s in (k.get('album'),k.get('album2')):
-        if s: b=AL[s];al+=f'<div class="album-pas"><h2>{"Fotky" if b["kdy"][-4:]==k["datum"][:4] else "Fotky z minula"}</h2><p>{E(b["nazev"])}, {b["kdy"]}. <a href="{{R}}photo-album/{s}/">Celé album, {len(b["fotky"])} fotek</a></p></div>{galerie(b,4 if len(b["fotky"])<8 else 6)}'
+    for s in (k.get('album'),):
+        if s: b=AL[s];al+=f'<div class="album-pas"><h2>{"Fotky" if b["kdy"][-4:]==k["datum"][:4] else "Fotky z minula"}</h2><p>{E(b["nazev"])}, {b["kdy"]}. <a href="{{R}}photo-album/{s}/">Celé album, {len(b["fotky"])} fotek</a>{"<br>Foto: "+E(b["foto"]) if b.get("foto") else ""}</p></div>{galerie(b,4 if len(b["fotky"])<8 else 6)}'
     stranka(f'event/{k["detail"]}/',f'{k["nazev"]}, {dlouze(k)}',f'Záhumení Street Band: {k["nazev"]}, {k["misto"]}, {dlouze(k)}{" od "+k["cas"] if k["cas"] else ""}. {k["text"]}',f'''<article class="akce" data-den="{k['datum']}">
 <p class="kdy"><b>{kratce(k)}</b>{D(k).year}, {DNY[D(k).weekday()]}{"<br>od "+k["cas"] if k["cas"] else ""}</p>
 <div><h1>{E(k['nazev'])}</h1><p class="kde">{E(k['misto'])}</p><p>{E(k['text'])}</p><p class="odkazy">{ics}<a href="{A(mapa)}"{VEN}>Ukázat na mapě</a><a href="{{R}}kdy-hrajeme/">Všechny koncerty</a></p></div>
@@ -201,7 +201,7 @@ stranka('videos/','Foto a video, Záhumení Street Band','Videa z koncertů a ze
 <section class="alba" id="fotky"><h2>Fotky</h2><ul>{''.join(map(karta,ALBA))}</ul></section>''')
 for i,a in enumerate(ALBA):
     n=ALBA[(i+1)%len(ALBA)];f=a['fotky'][a['titulni']]
-    stranka(f'photo-album/{a["slug"]}/',f'{a["nazev"]}, fotky',f'Fotky Záhumení Street Band: {a["nazev"]}, {a["kdy"]}.',f'''<section class="album"><div class="album-uvod"><h1>{E(a['nazev'])}</h1><p>{a['kdy']}</p></div>{galerie(a)}<p class="odkazy"><a href="{{R}}photo-album/{n['slug']}/">Další album: {E(n['nazev'])}</a><a href="{{R}}videos/#fotky">Všechna alba</a></p></section>''',sekce='videos/',obraz=url(f['nahled']).replace('{R}',''))
+    stranka(f'photo-album/{a["slug"]}/',f'{a["nazev"]}, fotky',f'Fotky Záhumení Street Band: {a["nazev"]}, {a["kdy"]}.',f'''<section class="album"><div class="album-uvod"><h1>{E(a['nazev'])}</h1><p>{a['kdy']}</p>{'<p>Foto: '+E(a['foto'])+'</p>' if a.get('foto') else ''}</div>{galerie(a)}<p class="odkazy"><a href="{{R}}photo-album/{n['slug']}/">Další album: {E(n['nazev'])}</a><a href="{{R}}videos/#fotky">Všechna alba</a></p></section>''',sekce='videos/',obraz=url(f['nahled']).replace('{R}',''))
 
 # --- pro pořadatele
 telo='Dobrý den,%0D%0A%0D%0Achtěli bychom vás pozvat na naši akci.%0D%0A%0D%0ADatum a čas:%0D%0AMísto:%0D%0ATyp akce:%0D%0AJak dlouho máte hrát:%0D%0AVenku nebo uvnitř:%0D%0AKontakt:%0D%0A'
@@ -251,6 +251,7 @@ ExpiresByType font/woff2 "access plus 1 year"
 '''+'\n'.join(pres)+'''
 RedirectMatch 301 ^/event/?$ /kdy-hrajeme/
 RedirectMatch 301 ^/(upcoming-events|past-events)/?$ /kdy-hrajeme/
+RedirectMatch 301 ^/photo-album/krest-alba-2-hvozdna-1-8-2025/?$ /photo-album/krest-alba-hvozdna-1-8-2025/
 RedirectMatch 301 ^/photo-album/?$ /videos/#fotky
 RedirectMatch 301 ^/clenove/?$ /o-nas/#clenove
 # zbytky ukázkového obsahu staré šablony

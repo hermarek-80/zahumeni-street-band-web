@@ -56,6 +56,7 @@ Redirect 301 /event/vsesvatsky-jarmark/ /kdy-hrajeme/
 Redirect 301 /event/80-let-sdom-zlin/ /kdy-hrajeme/
 RedirectMatch 301 ^/event/?$ /kdy-hrajeme/
 RedirectMatch 301 ^/(upcoming-events|past-events)/?$ /kdy-hrajeme/
+RedirectMatch 301 ^/photo-album/krest-alba-2-hvozdna-1-8-2025/?$ /photo-album/krest-alba-hvozdna-1-8-2025/
 RedirectMatch 301 ^/photo-album/?$ /videos/#fotky
 RedirectMatch 301 ^/clenove/?$ /o-nas/#clenove
 # zbytky ukázkového obsahu staré šablony
