@@ -111,7 +111,6 @@ stranka('kdy-hrajeme/','Kdy hrajeme, koncerty Záhumení Street Band','Termíny 
 <ol>{''.join(map(velky,bud))}</ol>
 <p class="zadny" hidden>Další termíny právě připravujeme.</p>
 </section>
-<img class="pas" loading="lazy" src="{{R}}img/fedo.jpg" width="2000" height="985" alt="Dechová sekce kapely na festivalu FEDO ve Zlíně">
 <section class="archiv">
 <div class="archiv-uvod"><h2>Kde jsme hráli</h2><p>Přes sto vystoupení za sedm let. U podtržených najdete fotky a podrobnosti.</p></div>
 {''.join(roky)}
