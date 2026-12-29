@@ -61,7 +61,7 @@ def stranka(cesta,titul,popis,obsah,sekce='',ld=None,obraz='img/louka-1200.jpg',
 <a class="preskocit" href="#obsah">Přejít na obsah</a>
 <header>
 <a class="znak" href="{R}" aria-label="Záhumení Street Band, úvod"><img src="{R}img/logo.svg" width="150" height="148" alt=""></a>
-<nav class="nav" id="menu" aria-label="Hlavní menu">{nav}<a class="cislo" href="tel:+420777574679">777 574 679</a></nav>
+<nav class="nav" id="menu" aria-label="Hlavní menu">{nav}</nav>
 <a class="tel" href="tel:+420777574679">Zavolat</a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
