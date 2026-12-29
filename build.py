@@ -77,6 +77,7 @@ def stranka(cesta,titul,popis,obsah,sekce='',ld=None,obraz='img/louka-1200.jpg',
 </body>
 </html>
 '''.replace('{R}',R)
+    t=re.sub(r'(</(?:a|dt|dd|li|h2|h3)>)(?=<(?:a|dt|dd|li|p|ol)\b)',r'\1 ',t)  # mezery pro čtečky a vyhledávače
     f=Z/(cesta if cesta.endswith('.html') else cesta+'index.html');f.parent.mkdir(parents=True,exist_ok=True);f.write_text(nb(t).replace('777 574 679','777\u00a0574\u00a0679'),'utf-8')
     if cesta!='404.html': STRANKY.append(cesta)
 
@@ -91,16 +92,15 @@ detail=lambda k:'event/'+(k.get('detail') or k['odkaz'])+'/' if k.get('detail') 
 
 # --- úvod
 bud=[k for k in reversed(K) if k['datum']>=DNES]
-radek=lambda k:f'<li data-den="{k["datum"]}"><b>{kratce(k)}</b><strong><a href="{{R}}{detail(k)}">{E(k["nazev"])}</a></strong><span>{E(k["misto"])}{", "+k["cas"] if k["cas"] else ""}</span></li>' if detail(k) else f'<li data-den="{k["datum"]}"><b>{kratce(k)}</b><strong>{E(k["nazev"])}</strong><span>{E(k["misto"])}{", "+k["cas"] if k["cas"] else ""}</span></li>'
+radek=lambda k:f'<li data-den="{k["datum"]}"><b>{kratce(k)} <small>{D(k).year}</small></b> <strong><a href="{{R}}{detail(k)}">{E(k["nazev"])}</a></strong> <span>{E(k["misto"])}{", "+k["cas"] if k["cas"] else ""}</span></li>' if detail(k) else f'<li data-den="{k["datum"]}"><b>{kratce(k)} <small>{D(k).year}</small></b> <strong>{E(k["nazev"])}</strong> <span>{E(k["misto"])}{", "+k["cas"] if k["cas"] else ""}</span></li>'
 stranka('','Záhumení Street Band, dixieland z Hvozdné','Dixielandová kapela z Hvozdné u Zlína. Tradiční jazz na svatbách, plesech, festivalech a firemních akcích.',(Z/'sablony/uvod.html').read_text('utf-8').replace('{{KONCERTY}}','\n'.join(map(radek,bud))),trida='uvodni')
 
 # --- koncerty
-def velky(k): return f'<li data-den="{k["datum"]}"><b>{kratce(k)}<small>{DNY[D(k).weekday()]} {D(k).year}</small></b><div><h2>'+(f'<a href="{{R}}{detail(k)}">{E(k["nazev"])}</a>' if detail(k) else E(k['nazev']))+f'</h2><p>{E(k["misto"])}{", "+k["cas"] if k["cas"] else ""}</p></div></li>'
-def maly(k,skryt=False): return f'<li data-den="{k["datum"]}"{" hidden" if skryt else ""}><b>{kratce(k)}</b><span>'+(f'<a href="{{R}}{detail(k)}">{E(k["nazev"])}</a>' if detail(k) else E(k['nazev']))+f'</span><span>{E(k["misto"])}</span></li>'
+def velky(k): return f'<li data-den="{k["datum"]}"><b>{kratce(k)} <small>{DNY[D(k).weekday()]} {D(k).year}</small></b><div><h2>'+(f'<a href="{{R}}{detail(k)}">{E(k["nazev"])}</a>' if detail(k) else E(k['nazev']))+f'</h2><p>{E(k["misto"])}{", "+k["cas"] if k["cas"] else ""}</p></div></li>'
+def maly(k): return f'<li data-den="{k["datum"]}"><b>{kratce(k)}</b> <span>'+(f'<a href="{{R}}{detail(k)}">{E(k["nazev"])}</a>' if detail(k) else E(k['nazev']))+f'</span> <span>{E(k["misto"])}</span></li>'
 roky=[]
-for r in sorted({k['datum'][:4] for k in K},reverse=True):
-    ks=[k for k in K if k['datum'][:4]==r];nic=all(k['datum']>=DNES for k in ks)
-    roky.append(f'<section class="rok"{" hidden" if nic else ""}><h3>{r}</h3><ol>'+''.join(maly(k,k['datum']>=DNES) for k in ks)+'</ol></section>')
+for r in sorted({k['datum'][:4] for k in K if k['datum']<DNES},reverse=True):
+    roky.append(f'<section class="rok" data-rok="{r}"><h3>{r}</h3><ol>'+'\n'.join(maly(k) for k in K if k['datum'][:4]==r and k['datum']<DNES)+'</ol></section>')
 roky.append('<section class="rok"><h3>2020</h3><p>Prvních sedm vystoupení. Poprvé jsme před lidmi hráli v létě na zahradě u fary ve Hvozdné, bez ozvučení.</p></section>')
 def ldk(k):
     d={"@type":"MusicEvent","name":f"Záhumení Street Band: {k['nazev']}","startDate":k['datum']+('T'+k['cas'][:5].zfill(5) if k['cas'] else ''),"eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":k['misto'],"address":k['misto']},"performer":{"@type":"MusicGroup","name":"Záhumení Street Band","url":WEB},"image":WEB+"img/louka-1200.jpg"}
@@ -114,7 +114,8 @@ stranka('kdy-hrajeme/','Kdy hrajeme, koncerty Záhumení Street Band','Termíny 
 <section class="archiv">
 <div class="archiv-uvod"><h2>Kde jsme hráli</h2><p>Přes sto vystoupení za sedm let. U podtržených najdete fotky a podrobnosti.</p></div>
 {''.join(roky)}
-</section>''',ld=[ldk(k) for k in bud])
+</section>
+<template id="budouci">{''.join(map(maly,bud))}</template>''',ld=[ldk(k) for k in bud])
 
 for k in K:
     if not k.get('detail'): continue
@@ -131,7 +132,7 @@ for k in K:
     for s in (k.get('album'),):
         if s: b=AL[s];al+=f'<div class="album-pas"><h2>{"Fotky" if b["kdy"][-4:]==k["datum"][:4] else "Fotky z minula"}</h2><p>{E(b["nazev"])}, {b["kdy"]}. <a href="{{R}}photo-album/{s}/">Celé album, {len(b["fotky"])} fotek</a>{"<br>Foto: "+E(b["foto"]) if b.get("foto") else ""}</p></div>{galerie(b,4 if len(b["fotky"])<8 else 6)}'
     stranka(f'event/{k["detail"]}/',f'{k["nazev"]}, {dlouze(k)}',f'Záhumení Street Band: {k["nazev"]}, {k["misto"]}, {dlouze(k)}{" od "+k["cas"] if k["cas"] else ""}. {k["text"]}',f'''<article class="akce" data-den="{k['datum']}">
-<p class="kdy"><b>{kratce(k)}</b>{D(k).year}, {DNY[D(k).weekday()]}{"<br>od "+k["cas"] if k["cas"] else ""}</p>
+<p class="kdy"><b>{kratce(k)}</b> {D(k).year}, {DNY[D(k).weekday()]}{"<br>od "+k["cas"] if k["cas"] else ""}</p>
 <div><h1>{E(k['nazev'])}</h1><p class="kde">{E(k['misto'])}</p><p>{E(k['text'])}</p><p class="odkazy">{ics}<a href="{{R}}kdy-hrajeme/">Všechny koncerty</a></p></div>
 </article>
 {f'<div class="akce-video">{yt(k["video"],k["nazev"])}</div>' if k.get('video') else ''}
@@ -159,7 +160,7 @@ stranka('o-nas/','O kapele, Záhumení Street Band z Hvozdné','Jak vznikla dixi
 </section>
 <section class="kdo" id="clenove">
 <h2>Kdo hraje</h2>
-<ul>{''.join(f'<li><a href="{{R}}o-nas/{c["slug"]}/"><img loading="lazy" src="{{R}}img/{c["slug"]}.jpg" width="1000" height="1500" alt="{A(c["jmeno"])}"><strong>{E(c["jmeno"])}</strong><span>{E(c["nastroj"])}</span></a></li>' for c in CLEN)}</ul>
+<ul>{''.join(f'<li><a href="{{R}}o-nas/{c["slug"]}/"><img loading="lazy" src="{{R}}img/{c["slug"]}.jpg" width="1000" height="1500" alt="{A(c["jmeno"])}"><strong>{E(c["jmeno"])}</strong> <span>{E(c["nastroj"])}</span></a></li>' for c in CLEN)}</ul>
 </section>''')
 for i,c in enumerate(CLEN):
     n=CLEN[(i+1)%len(CLEN)];p=CLEN[i-1]
@@ -174,7 +175,7 @@ for i,c in enumerate(CLEN):
 pocet=sum(len(g['skladby']) for g in REP)
 stranka('repertoar/','Repertoár, tradiční jazz a české písničky','Skladby, které hraje Záhumení Street Band: klasika z New Orleans, swing, Ježek i Mládek.',f'''<section class="rep">
 <div class="rep-uvod"><h1>Co hrajeme</h1><p>Máme nacvičeno {pocet} skladeb a pořád přidáváme. Většinu aranžuje David Dominik. U skladeb se zlatým odkazem si můžete rovnou poslechnout naši nahrávku.</p></div>
-{''.join(f'<section><h2>{E(g["skupina"])}</h2><ol>'+''.join(f'<li><strong>{E(x["nazev"])}</strong><span>{E(x["autor"])}{", " if x["autor"] and x["rok"] else ""}{x["rok"]}</span>'+(f'<a href="https://www.youtube.com/watch?v={A(x["youtube"])}"{VEN} aria-label="Poslechnout {A(x["nazev"])}">Poslechnout</a>' if x['youtube'] else '')+'</li>' for x in g['skladby'])+'</ol></section>' for g in REP)}
+{''.join(f'<section><h2>{E(g["skupina"])}</h2><ol>'+''.join(f'<li><strong>{E(x["nazev"])}</strong> <span>{E(x["autor"])}{", " if x["autor"] and x["rok"] else ""}{x["rok"]}</span>'+(f' <a href="https://www.youtube.com/watch?v={A(x["youtube"])}"{VEN} aria-label="Poslechnout {A(x["nazev"])}">Poslechnout</a>' if x['youtube'] else '')+'</li>' for x in g['skladby'])+'</ol></section>' for g in REP)}
 </section>''')
 
 # --- EP
@@ -191,10 +192,10 @@ stranka('ep-na-prahu-new-orleans/','Na Prahu New Orleans, EP Záhumení Street B
 # --- foto a video
 V=[('Oqnxk0VYUdI','Marnivá sestřenice','Letní koncert na Lovce, červenec 2026'),('QkJVj3fCU-U','Až nám bude dvakrát tolik','Letní koncert na Lovce, červenec 2026'),('LISwvfaxLUM','V Sono Centru Brno','Turné s Kristiánem Šebkem, říjen 2026'),('YBv7iDwkvSM','Tiger Rag','Natáčení ve zlínském Studiu V'),('TmAZvMRVC4U','Kdo jsme a jak kapela vznikla','Natočeno se ZUŠ Morava')]
 def karta(a):
-    f=a['fotky'][a['titulni']];return f'<li><a href="{{R}}photo-album/{a["slug"]}/"><img loading="lazy" src="{url(f["nahled"])}" width="{f["w"]}" height="{f["h"]}" alt=""><strong>{E(a["nazev"])}</strong><span>{a["kdy"]}, {len(a["fotky"])} fot{"ky" if len(a["fotky"])<5 else "ek"}</span></a></li>'
+    f=a['fotky'][a['titulni']];return f'<li><a href="{{R}}photo-album/{a["slug"]}/"><img loading="lazy" src="{url(f["nahled"])}" width="{f["w"]}" height="{f["h"]}" alt=""><strong>{E(a["nazev"])}</strong> <span>{a["kdy"]}, {len(a["fotky"])} fot{"ky" if len(a["fotky"])<5 else "ek"}</span></a></li>'
 stranka('videos/','Foto a video, Záhumení Street Band','Videa z koncertů a ze studia a fotky z vystoupení dixielandové kapely Záhumení Street Band.',f'''<section class="filmy">
 <h1>Foto a video</h1>
-<div>{''.join(f'<figure>{yt(i,t)}<figcaption>{E(t)}<span>{E(p)}</span></figcaption></figure>' for i,t,p in V)}</div>
+<div>{''.join(f'<figure>{yt(i,t)}<figcaption>{E(t)} <span>{E(p)}</span></figcaption></figure>' for i,t,p in V)}</div>
 </section>
 <section class="alba" id="fotky"><h2>Fotky</h2><ul>{''.join(map(karta,ALBA))}</ul></section>''')
 for i,a in enumerate(ALBA):
@@ -216,9 +217,9 @@ stranka('pro-poradatele/','Pro pořadatele, dixieland na vaši akci','Dixielando
 <dt>Zvuk</dt><dd>Ozvučení umíme zajistit sami. Když máte vlastního zvukaře, stačí nám tři mikrofony na zpěv a tři odposlechy podle stage plánu.</dd>
 <dt>Kde jsme hráli</dt><dd>Sono Centrum Brno, Parkhotel Plzeň, Galerie Portheimka v Praze, Městské divadlo Zlín, Kongresové centrum Zlín, FEDO Zlín, Barum Czech Rally Zlín, Otevírání pramenů Luhačovice, Valašské záření Vsetín. <a href="{{R}}kdy-hrajeme/">Přehled koncertů</a></dd></dl></section>
 <section class="stahnout"><h2>Ke stažení</h2><ul>
-<li><a href="https://drive.google.com/drive/folders/1krxPISIWcUtWBqLEAdXEu13V9wKZUXGO?usp=sharing"{VEN}>Logo kapely</a><span>složka na Google Disku</span></li>
-<li><a href="https://drive.google.com/drive/folders/1yerjWkvu9x0QzGDzNB2KGl9AsWBo8WBE?usp=sharing"{VEN}>Promo fotky kapely</a><span>složka na Google Disku</span></li>
-<li><a href="{{R}}soubory/stage-plan-zsb-2026.pdf"{VEN}>Stage plán pro zvukaře</a><span>PDF, A4</span></li></ul></section>''')
+<li><a href="https://drive.google.com/drive/folders/1krxPISIWcUtWBqLEAdXEu13V9wKZUXGO?usp=sharing"{VEN}>Logo kapely</a> <span>složka na Google Disku</span></li>
+<li><a href="https://drive.google.com/drive/folders/1yerjWkvu9x0QzGDzNB2KGl9AsWBo8WBE?usp=sharing"{VEN}>Promo fotky kapely</a> <span>složka na Google Disku</span></li>
+<li><a href="{{R}}soubory/stage-plan-zsb-2026.pdf"{VEN}>Stage plán pro zvukaře</a> <span>PDF, A4</span></li></ul></section>''')
 
 # --- kontakt
 stranka('kontakt/','Kontakt, Záhumení Street Band','Kontakt na manažera kapely Záhumení Street Band: Marek Herman, 777 574 679, info@zahumenistreetband.cz.',f'''<section class="kon"><h1>Kontakt</h1>

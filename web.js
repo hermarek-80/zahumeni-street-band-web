@@ -28,7 +28,8 @@ addEventListener('scroll',posun,{passive:true});posun();
 // po datu koncertu se termín sám přesune z přehledu do archivu
 const dnes=new Date().toLocaleDateString('sv-SE');
 document.querySelectorAll('.koncerty li[data-den],.terminy li[data-den]').forEach(l=>{if(l.dataset.den<dnes)l.hidden=true});
-document.querySelectorAll('.rok li[data-den]').forEach(l=>{if(l.dataset.den<dnes){l.hidden=false;l.closest('.rok').hidden=false}});
+const budouci=document.getElementById('budouci');
+if(budouci)[...budouci.content.children].forEach(l=>{if(l.dataset.den>=dnes)return;const r=l.dataset.den.slice(0,4);let s=document.querySelector(`.rok[data-rok="${r}"]`);if(!s){s=document.createElement('section');s.className='rok';s.dataset.rok=r;s.innerHTML=`<h3>${r}</h3><ol></ol>`;document.querySelector('.archiv-uvod').after(s)}s.querySelector('ol').prepend(l)});
 document.querySelectorAll('.akce').forEach(a=>{if(a.dataset.den<dnes)a.querySelectorAll('.jenbud').forEach(x=>x.hidden=true)});
 const zadny=document.querySelector('.zadny');if(zadny&&!document.querySelector('.terminy li:not([hidden])'))zadny.hidden=false;
 // prohlížení fotek
