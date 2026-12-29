@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Sestaví celý web ze složek obsah/ a sablony/. Spuštění: python3 build.py
 Pro ostrý web: python3 build.py --ostre (povolí vyhledávače)."""
-import json,re,sys,shutil,html
+import json,re,sys,shutil,html,hashlib
 from pathlib import Path
 from datetime import date
 from urllib.parse import quote_plus
 Z=Path(__file__).parent
 OSTRE='--ostre' in sys.argv
+VER={f:hashlib.md5((Z/f).read_bytes()).hexdigest()[:8] for f in('styl.css','web.js')}  # po změně si prohlížeč stáhne nový soubor
 WEB='https://zahumenistreetband.cz/'
 STARE=WEB+'wp-content/uploads/'   # alba z let 2024 a 2025 zůstávají na hostingu
 data=lambda n:json.loads((Z/'obsah'/f'{n}.json').read_text('utf-8'))
@@ -54,7 +55,7 @@ def stranka(cesta,titul,popis,obsah,sekce='',ld=None,obraz='img/louka-1200.jpg',
 <meta name="theme-color" content="#0b0b0b">
 <link rel="icon" href="{R}img/ikona.png">
 <link rel="preload" href="{R}fonts/raleway-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{R}styl.css">
+<link rel="stylesheet" href="{R}styl.css?{VER['styl.css']}">
 {'<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":ld},ensure_ascii=False)+'</script>' if ld else ''}
 </head>
 <body class="{trida}">
@@ -73,7 +74,7 @@ def stranka(cesta,titul,popis,obsah,sekce='',ld=None,obraz='img/louka-1200.jpg',
 <p>Marek Herman, manažer<br><a href="tel:+420777574679">777 574 679</a><br><a href="mailto:info@zahumenistreetband.cz">info@zahumenistreetband.cz</a></p>
 <nav aria-label="Sociální sítě"><a href="https://www.facebook.com/zahumenistreetband"{VEN}>Facebook</a><a href="https://www.instagram.com/zahumenistreetband/"{VEN}>Instagram</a><a href="https://www.youtube.com/@zahumenistreetband/videos"{VEN}>YouTube</a><a href="https://open.spotify.com/artist/1hV2CBHR0K5Xvs3EnWrGv3"{VEN}>Spotify</a></nav>
 </footer>
-<script src="{R}web.js"></script>
+<script src="{R}web.js?{VER['web.js']}"></script>
 </body>
 </html>
 '''.replace('{R}',R)
