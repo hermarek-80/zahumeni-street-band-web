@@ -4,7 +4,6 @@ Pro ostrý web: python3 build.py --ostre (povolí vyhledávače)."""
 import json,re,sys,shutil,html,hashlib
 from pathlib import Path
 from datetime import date
-from urllib.parse import quote_plus
 Z=Path(__file__).parent
 OSTRE='--ostre' in sys.argv
 VER={f:hashlib.md5((Z/f).read_bytes()).hexdigest()[:8] for f in('styl.css','web.js')}  # po změně si prohlížeč stáhne nový soubor
@@ -120,7 +119,7 @@ stranka('kdy-hrajeme/','Kdy hrajeme, koncerty Záhumení Street Band','Termíny 
 
 for k in K:
     if not k.get('detail'): continue
-    minule=k['datum']<DNES;a=AL.get(k.get('album'));mapa='https://www.google.com/maps/search/?api=1&query='+quote_plus(k.get('mapa') or k['misto'])
+    minule=k['datum']<DNES;a=AL.get(k.get('album'))
     od=k['cas'][:5].strip().zfill(5).replace(':','') if k['cas'] else ''
     dalsi=[x for x in bud if x is not k][:3]
     ics=''
@@ -134,7 +133,7 @@ for k in K:
         if s: b=AL[s];al+=f'<div class="album-pas"><h2>{"Fotky" if b["kdy"][-4:]==k["datum"][:4] else "Fotky z minula"}</h2><p>{E(b["nazev"])}, {b["kdy"]}. <a href="{{R}}photo-album/{s}/">Celé album, {len(b["fotky"])} fotek</a>{"<br>Foto: "+E(b["foto"]) if b.get("foto") else ""}</p></div>{galerie(b,4 if len(b["fotky"])<8 else 6)}'
     stranka(f'event/{k["detail"]}/',f'{k["nazev"]}, {dlouze(k)}',f'Záhumení Street Band: {k["nazev"]}, {k["misto"]}, {dlouze(k)}{" od "+k["cas"] if k["cas"] else ""}. {k["text"]}',f'''<article class="akce" data-den="{k['datum']}">
 <p class="kdy"><b>{kratce(k)}</b>{D(k).year}, {DNY[D(k).weekday()]}{"<br>od "+k["cas"] if k["cas"] else ""}</p>
-<div><h1>{E(k['nazev'])}</h1><p class="kde">{E(k['misto'])}</p><p>{E(k['text'])}</p><p class="odkazy">{ics}<a href="{A(mapa)}"{VEN}>Ukázat na mapě</a><a href="{{R}}kdy-hrajeme/">Všechny koncerty</a></p></div>
+<div><h1>{E(k['nazev'])}</h1><p class="kde">{E(k['misto'])}</p><p>{E(k['text'])}</p><p class="odkazy">{ics}<a href="{{R}}kdy-hrajeme/">Všechny koncerty</a></p></div>
 </article>
 {f'<div class="akce-video">{yt(k["video"],k["nazev"])}</div>' if k.get('video') else ''}
 {f'<section class="akce-fotky">{al}</section>' if al else ''}
