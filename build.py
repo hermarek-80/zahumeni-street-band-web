@@ -143,7 +143,7 @@ for k in K:
 # --- kapela
 stranka('o-nas/','O kapele, Záhumení Street Band z Hvozdné','Jak vznikla dixielandová kapela z Hvozdné u Zlína, kdo v ní hraje a co má za sebou.',f'''<section class="onas">
 <div><h1>Dali jsme se dohromady kvůli hudbě, kterou kolem nás nikdo neposlouchal</h1>
-<p>Kapelník David Dominik začínal v dechovce a k tradičnímu jazzu se dostal náhodou. V prosinci 2019 dal na popud tehdejšího učitele Jaroslava Derky dohromady dixielandovou kapelu. Pojmenovali jsme ji po ulici Záhumení ve Hvozdné.</p>
+<p>Kapelník David Dominik začínal v dechovce a k tradičnímu jazzu se dostal náhodou. V prosinci 2019 dal na popud tehdejšího učitele hudby Jaroslava Derky dohromady dixielandovou kapelu. Pojmenovali jsme ji po ulici Záhumení ve Hvozdné.</p>
 <p>Někteří z nás se znají už od školky a šest z osmi členů pochází přímo z Hvozdné. Většinu skladeb pro nás David aranžuje přímo na míru.</p>
 <p>Hrajeme Spencera Williamse a Duka Ellingtona, věci, které proslavil Louis Armstrong nebo Original Dixieland Jazz Band, a k tomu Jaroslava Ježka, Jana Hammera a Ivana Mládka.</p></div>
 <img src="{{R}}img/dechy.jpg" width="1300" height="1950" alt="Trubky, klarinet, pozoun a suzafon na pódiu Sono Centra v Brně">
