@@ -130,7 +130,10 @@ for k in K:
         ics=f'<a class="jenbud" href="koncert.ics">Přidat do kalendáře</a>'
     al=''
     for s in (k.get('album'),):
-        if s: b=AL[s];al+=f'<div class="album-pas"><h2>{"Fotky" if b["kdy"][-4:]==k["datum"][:4] else "Fotky z minula"}</h2><p>{E(b["nazev"])}, {b["kdy"]}. <a href="{{R}}photo-album/{s}/">Celé album, {len(b["fotky"])} fotek</a>{"<br>Foto: "+E(b["foto"]) if b.get("foto") else ""}</p></div>{galerie(b,4 if len(b["fotky"])<8 else 6)}'
+        if not s: continue
+        b=AL[s];cele=b['kdy'][-4:]==k['datum'][:4];foto='Foto: '+E(b['foto']) if b.get('foto') else ''
+        if cele: al+=f'<div class="album-pas"><h2>Fotky</h2>{"<p>"+foto+"</p>" if foto else ""}</div>{galerie(b)}'
+        else: al+=f'<div class="album-pas"><h2>Fotky z minula</h2><p>{E(b["nazev"])}, {b["kdy"]}. <a href="{{R}}photo-album/{s}/">Celé album, {len(b["fotky"])} fotek</a>{"<br>"+foto if foto else ""}</p></div>{galerie(b,6)}'
     stranka(f'event/{k["detail"]}/',f'{k["nazev"]}, {dlouze(k)}',f'Záhumení Street Band: {k["nazev"]}, {k["misto"]}, {dlouze(k)}{" od "+k["cas"] if k["cas"] else ""}. {k["text"]}',f'''<article class="akce" data-den="{k['datum']}">
 <p class="kdy"><b>{kratce(k)}</b> {D(k).year}, {DNY[D(k).weekday()]}{"<br>od "+k["cas"] if k["cas"] else ""}</p>
 <div><h1>{E(k['nazev'])}</h1><p class="kde">{E(k['misto'])}</p><p>{E(k['text'])}</p><p class="odkazy">{ics}<a href="{{R}}kdy-hrajeme/">Všechny koncerty</a></p></div>
