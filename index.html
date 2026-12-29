@@ -21,7 +21,7 @@ img{display:block}
 @media(max-width:820px){
 .two{grid-template-columns:minmax(0,1fr)!important}
 
-.nav{display:none!important}.quote{padding-left:20px!important}.tel{display:inline-block!important}.bleed{height:300px!important;min-height:0!important}.menu{display:block!important}
+.nav{display:none!important}.tel{display:inline-block!important}.bleed{height:300px!important;min-height:0!important}.menu{display:block!important}
 }
 :root{--zlata:#c9a24b;--linka:#5a5a5a;--okraj:clamp(20px,5vw,72px)}
 .uvod-foto{position:relative;height:min(56vw,76vh);min-height:460px;overflow:hidden}.uvod-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 68%}
@@ -49,8 +49,7 @@ img{display:block}
 .ep ol{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--linka)}.ep ol a{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-top:1px solid var(--linka);font-size:20px;font-weight:700;text-decoration:none}.ep ol a span+span{color:var(--zlata)}
 .ep ol a[aria-current]{color:var(--zlata)}.ep h3{margin:32px 0 10px;font-size:18px;font-weight:500}.sluzby{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px 30px;font-size:20px;font-weight:800}
 .videa{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:40px;padding:0 var(--okraj) 130px 0;align-items:start}.videa figure{margin:0 0 34px}
-.video{display:block;position:relative;aspect-ratio:16/9;text-decoration:none;background:#000}.video img{width:100%;height:100%;object-fit:cover}.video span{position:absolute;left:0;bottom:0;padding:11px 18px;background:var(--zlata);color:#111;font-weight:800}
-.video:hover span{background:#fff}.videa iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.videa h2{grid-column:1/-1;margin:0;padding-left:var(--okraj);font-size:clamp(34px,3.7vw,56px);line-height:1.06;font-weight:900}.videa iframe{display:block;background:#000;width:100%;aspect-ratio:16/9;border:0}
 .videa figcaption{padding-top:14px;font:400 26px/1.15 "Abril Fatface",serif}.videa>figure figcaption{padding-left:var(--okraj);font-size:clamp(30px,3.2vw,46px)}.videa p{margin:0;font-weight:700}
 @media(max-width:820px){
 .uvod-foto{height:300px;min-height:0}.uvod-text{display:block;padding-bottom:0}.znak{top:10px;left:10px;width:116px;height:116px;padding:9px}.uvod-text{padding-top:32px}.uvod p{margin-top:16px;font-size:20px}
@@ -58,16 +57,17 @@ img{display:block}
 .koncerty li{grid-template-columns:92px minmax(0,1fr);gap:2px 16px}.koncerty li b{font-size:28px;grid-row:1/3}.koncerty li strong{font-size:20px}
 .historie{padding:44px var(--okraj) 0}
 .chvile{padding:76px 0 84px}.chvile-uvod{padding-bottom:40px}.chvile ul{display:block}.chvile li,.chvile li.b,.chvile li.c,.chvile li.d{padding:0;margin:0 0 48px}.chvile li>:not(img){margin-left:var(--okraj)!important;margin-right:var(--okraj)}.sekal{margin-top:0}.sekal b{display:block}
-.ep{padding-bottom:84px;gap:0}.obal{margin-top:-60px}.ep-text{padding-top:40px}.videa{padding:0 0 84px;gap:0}.videa figcaption,.videa>figure figcaption{padding-left:var(--okraj);font-size:28px}.videa p{padding-left:var(--okraj)}
+.ep{padding-bottom:84px;gap:0}.obal{margin-top:-60px}.ep-text{padding-top:40px}.videa{padding:0 0 84px;gap:0}.videa h2{margin-bottom:28px}.videa figcaption,.videa>figure figcaption{padding-left:var(--okraj);font-size:28px}.videa p{padding-left:var(--okraj)}
 }
 @media(min-width:821px){.chvile .c{order:4}.chvile .d{order:3;grid-column:1/8}.chvile .d>:not(img){margin-left:var(--okraj)}.chvile .c{grid-column:8/13;padding:0 var(--okraj) 0 0;margin-top:140px}.chvile .d{margin-top:0}}
+@media(min-width:821px){header{position:sticky!important;top:0;z-index:5!important;background:#0b0b0b}.znak{transition:width .25s,height .25s,top .25s,padding .25s}.mala .znak{width:84px;height:84px;top:0;padding:7px}[id]{scroll-margin-top:84px}}
 html{scroll-behavior:smooth}a:focus-visible,button:focus-visible{outline:3px solid #c9a24b;outline-offset:4px}
 @media(max-width:820px){.nav.on{display:flex!important;flex-direction:column;gap:0!important;position:absolute;left:0;right:0;top:100%;padding:52px 20px 28px;background:#0b0b0b;font-size:21px!important}.nav.on a{padding:12px 0;border-top:1px solid #5a5a5a}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.uvod-foto .druha{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.uvod-foto .druha{animation:none}.znak{transition:none}}
 </style>
 </head>
 <body>
-<div style="font-family: Raleway, sans-serif; font-feature-settings: 'lnum'; font-size: 18px; line-height: 1.55; font-weight: 500; color: #fff; background: #0b0b0b; overflow: hidden">
+<div style="font-family: Raleway, sans-serif; font-feature-settings: 'lnum'; font-size: 18px; line-height: 1.55; font-weight: 500; color: #fff; background: #0b0b0b; overflow: clip">
 
 <header style="position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 32px; padding: 22px clamp(20px, 5vw, 72px)">
 <a class="znak" href="./" aria-label="Záhumení Street Band, úvod"><img src="img/logo.svg" width="150" height="148" alt=""></a>
@@ -85,7 +85,7 @@ html{scroll-behavior:smooth}a:focus-visible,button:focus-visible{outline:3px sol
 </div>
 <div class="uvod-text">
 <h1>Dixieland z&nbsp;Hvozdné</h1>
-<p>Jsme mladí, je nás osm a&nbsp;hrajeme tradiční jazz. Od&nbsp;Armstronga a&nbsp;Ellingtona až po Ježka a&nbsp;Mládka.</p>
+<p>Jsme mladí a&nbsp;hrajeme tradiční jazz. Od&nbsp;Armstronga a&nbsp;Ellingtona až po Ježka a&nbsp;Mládka.</p>
 </div>
 </section>
 
@@ -99,7 +99,7 @@ html{scroll-behavior:smooth}a:focus-visible,button:focus-visible{outline:3px sol
 <li><b>8.&nbsp;8.</b><strong>Hospůdka Na&nbsp;Moštárně</strong><span>Neubuz, 15:00</span></li>
 <li><b>5.&nbsp;9.</b><strong>Kloboukový den</strong><span>Luhačovice, 14:30</span></li>
 </ol>
-<p><a href="https://zahumenistreetband.cz/kdy-hrajeme/">Všechny koncerty i&nbsp;ty odehrané</a></p>
+<p><a href="https://zahumenistreetband.cz/kdy-hrajeme/" target="_blank" rel="noopener">Všechny koncerty i&nbsp;ty odehrané</a></p>
 </div>
 </section>
 
@@ -111,13 +111,9 @@ html{scroll-behavior:smooth}a:focus-visible,button:focus-visible{outline:3px sol
 <p>Kapelník David Dominik začínal v&nbsp;dechovce a&nbsp;na tradiční jazz narazil náhodou. Nikdo v&nbsp;jeho okolí ho neposlouchal, on ho ale chtěl hrát. V&nbsp;prosinci 2019 proto dal dohromady kapelu.</p>
 <p>Někteří se známe už od&nbsp;školky a&nbsp;šest z&nbsp;osmi dodnes bydlí ve&nbsp;Hvozdné. Většinu skladeb aranžuje David přímo pro nás.</p>
 <p>Hrajeme na plesech, svatbách i&nbsp;festivalech, ale jméno nosíme poctivě. Občas vezmeme nástroje a&nbsp;jdeme hrát na ulici, naposledy na pražský Václavák a&nbsp;Anděl.</p>
-<p><a href="https://zahumenistreetband.cz/o-nas/">Rozhovory s&nbsp;členy kapely</a></p>
+<p><a href="https://zahumenistreetband.cz/o-nas/" target="_blank" rel="noopener">Rozhovory s&nbsp;členy kapely</a></p>
 </div>
 </div>
-<figure class="quote" style="margin: 0; padding: 72px clamp(20px, 5vw, 72px) 120px clamp(20px, 26vw, 380px)">
-<blockquote style="margin: 0; font-size: clamp(27px, 2.8vw, 40px); line-height: 1.25; font-weight: 800">„Vždycky jsem chtěl hrát opravdový klasický dixieland a&nbsp;povedlo se.“</blockquote>
-<figcaption style="margin-top: 18px">Jaroslav Derka, na&nbsp;klavír hraje 70&nbsp;let</figcaption>
-</figure>
 </section>
 
 <section id="pribeh" class="chvile">
@@ -138,7 +134,7 @@ html{scroll-behavior:smooth}a:focus-visible,button:focus-visible{outline:3px sol
 <div>
 <h2 style="margin: 0 0 16px; font-size: 26px; font-weight: 800">Co hrajeme</h2>
 <p style="margin: 0; max-width: 17em">Klasiku z&nbsp;New Orleans, swing i&nbsp;české písničky. V&nbsp;repertoáru jich máme přes třicet.</p>
-<p style="margin: 18px 0 0"><a href="https://zahumenistreetband.cz/repertoar/" style="font-weight: 700">Celý repertoár</a></p>
+<p style="margin: 18px 0 0"><a href="https://zahumenistreetband.cz/repertoar/" target="_blank" rel="noopener" style="font-weight: 700">Celý repertoár</a></p>
 </div>
 <p style="margin: 0; font-family: 'Abril Fatface', serif; font-weight: 400; font-size: clamp(30px, 4.15vw, 60px); line-height: 1.22"><span style="display: inline-block; margin-right: 0.35em">Tiger Rag <span style="font: 700 17px Raleway, sans-serif; color: #7a5b14">1917</span></span> <span style="display: inline-block; margin-right: 0.35em">Basin Street Blues <span style="font: 700 17px Raleway, sans-serif; color: #7a5b14">1928</span></span> <span style="display: inline-block; margin-right: 0.35em">Jez <span style="font: 700 17px Raleway, sans-serif; color: #7a5b14">1976</span></span> <span style="display: inline-block; margin-right: 0.35em">Rent Party Blues <span style="font: 700 17px Raleway, sans-serif; color: #7a5b14">1929</span></span> <span style="display: inline-block; margin-right: 0.35em">Nebe na&nbsp;zemi <span style="font: 700 17px Raleway, sans-serif; color: #7a5b14">1936</span></span> <span style="display: inline-block; margin-right: 0.35em">Sweet Sue <span style="font: 700 17px Raleway, sans-serif; color: #7a5b14">1928</span></span> <span style="display: inline-block; margin-right: 0.35em">Brno je zlatá loď <span style="font: 700 17px Raleway, sans-serif; color: #7a5b14">1977</span></span> <span style="display: inline-block; margin-right: 0.35em">Hello, Dolly! <span style="font: 700 17px Raleway, sans-serif; color: #7a5b14">1964</span></span> <span style="display: inline-block; margin-right: 0.35em">Clarinet Marmalade <span style="font: 700 17px Raleway, sans-serif; color: #7a5b14">1917</span></span></p>
 </section>
@@ -149,28 +145,29 @@ html{scroll-behavior:smooth}a:focus-visible,button:focus-visible{outline:3px sol
 <h2>Na&nbsp;Prahu New&nbsp;Orleans</h2>
 <p>Naše první EP. Natočili jsme ho v&nbsp;listopadu 2024 ve&nbsp;zlínském Studiu&nbsp;V&nbsp;a&nbsp;pokřtili 1.&nbsp;srpna 2025 na Lovce ve&nbsp;Hvozdné. Vyberte skladbu a&nbsp;hned ji uslyšíte.</p>
 <ol>
-<li><a href="https://www.youtube.com/watch?v=10xML7z1EeA&amp;t=0s" data-od="0"><span>Sweet Sue / Trochu v&nbsp;hlavě mám</span><span>2:26</span></a></li>
-<li><a href="https://www.youtube.com/watch?v=10xML7z1EeA&amp;t=147s" data-od="147"><span>Mackie Messer</span><span>2:21</span></a></li>
-<li><a href="https://www.youtube.com/watch?v=10xML7z1EeA&amp;t=287s" data-od="287"><span>Down By the Riverside</span><span>2:50</span></a></li>
-<li><a href="https://www.youtube.com/watch?v=10xML7z1EeA&amp;t=458s" data-od="458"><span>Starej pán</span><span>3:33</span></a></li>
-<li><a href="https://www.youtube.com/watch?v=10xML7z1EeA&amp;t=672s" data-od="672"><span>Tiger Rag</span><span>3:08</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=10xML7z1EeA&amp;t=0s" target="_blank" rel="noopener" data-od="0"><span>Sweet Sue / Trochu v&nbsp;hlavě mám</span><span>2:26</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=10xML7z1EeA&amp;t=147s" target="_blank" rel="noopener" data-od="147"><span>Mackie Messer</span><span>2:21</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=10xML7z1EeA&amp;t=287s" target="_blank" rel="noopener" data-od="287"><span>Down By the Riverside</span><span>2:50</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=10xML7z1EeA&amp;t=458s" target="_blank" rel="noopener" data-od="458"><span>Starej pán</span><span>3:33</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=10xML7z1EeA&amp;t=672s" target="_blank" rel="noopener" data-od="672"><span>Tiger Rag</span><span>3:08</span></a></li>
 </ol>
 <h3>Poslechnout jinde</h3>
 <ul class="sluzby">
-<li><a href="https://open.spotify.com/artist/1hV2CBHR0K5Xvs3EnWrGv3">Spotify</a></li>
-<li><a href="https://music.apple.com/cz/album/na-prahu-new-orleans-ep/1833264789">Apple Music</a></li>
-<li><a href="https://listen.tidal.com/album/453989897">Tidal</a></li>
-<li><a href="https://www.youtube.com/watch?v=10xML7z1EeA">YouTube</a></li>
+<li><a href="https://open.spotify.com/artist/1hV2CBHR0K5Xvs3EnWrGv3" target="_blank" rel="noopener">Spotify</a></li>
+<li><a href="https://music.apple.com/cz/album/na-prahu-new-orleans-ep/1833264789" target="_blank" rel="noopener">Apple Music</a></li>
+<li><a href="https://listen.tidal.com/album/453989897" target="_blank" rel="noopener">Tidal</a></li>
+<li><a href="https://www.youtube.com/watch?v=10xML7z1EeA" target="_blank" rel="noopener">YouTube</a></li>
 </ul>
 </div>
 </section>
 
 <section id="video" class="videa">
-<figure><a class="video" href="https://www.youtube.com/watch?v=Oqnxk0VYUdI" data-yt="Oqnxk0VYUdI" aria-label="Přehrát video Marnivá sestřenice"><img loading="lazy" src="img/v-marniva.jpg" width="1155" height="680" alt="Kapela na letním koncertu na Lovce"><span>Přehrát 2:56</span></a><figcaption>Marnivá sestřenice</figcaption></figure>
+<h2>Videa</h2>
+<figure><iframe data-video loading="lazy" src="https://www.youtube-nocookie.com/embed/Oqnxk0VYUdI?rel=0&amp;playsinline=1&amp;enablejsapi=1" title="Marnivá sestřenice" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>Marnivá sestřenice</figcaption></figure>
 <div>
-<figure><a class="video" href="https://www.youtube.com/watch?v=QkJVj3fCU-U" data-yt="QkJVj3fCU-U" aria-label="Přehrát video Až nám bude dvakrát tolik"><img loading="lazy" src="img/v-dvakrat.jpg" width="1211" height="538" alt="Zpěvačka v červených šatech a David Dominik zpívají na letním koncertu"><span>Přehrát 3:13</span></a><figcaption>Až nám bude dvakrát tolik</figcaption></figure>
-<figure><a class="video" href="https://www.youtube.com/watch?v=LISwvfaxLUM" data-yt="LISwvfaxLUM" aria-label="Přehrát video V Sono Centru Brno"><img loading="lazy" src="img/v-sono.jpg" width="1211" height="680" alt="Kapela na pódiu s červenou oponou"><span>Přehrát 1:14</span></a><figcaption>V&nbsp;Sono Centru Brno</figcaption></figure>
-<p><a href="https://zahumenistreetband.cz/videos/">Všechna videa a&nbsp;fotky</a></p>
+<figure><iframe data-video loading="lazy" src="https://www.youtube-nocookie.com/embed/QkJVj3fCU-U?rel=0&amp;playsinline=1&amp;enablejsapi=1" title="Až nám bude dvakrát tolik" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>Až nám bude dvakrát tolik</figcaption></figure>
+<figure><iframe data-video loading="lazy" src="https://www.youtube-nocookie.com/embed/LISwvfaxLUM?rel=0&amp;playsinline=1&amp;enablejsapi=1" title="V Sono Centru Brno" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>V&nbsp;Sono Centru Brno</figcaption></figure>
+<p><a href="https://zahumenistreetband.cz/videos/" target="_blank" rel="noopener">Všechna videa a&nbsp;fotky</a></p>
 </div>
 </section>
 
@@ -181,7 +178,7 @@ html{scroll-behavior:smooth}a:focus-visible,button:focus-visible{outline:3px sol
 <p style="margin: 44px 0 0; line-height: 1.4">Marek Herman, manažer kapely<br><a href="tel:+420777574679" style="font-size: clamp(38px, 5vw, 70px); line-height: 1.25; font-weight: 900; letter-spacing: -0.02em; text-decoration: none">777&nbsp;574&nbsp;679</a><br><a href="mailto:info@zahumenistreetband.cz" style="font-size: 21px; font-weight: 700">info@zahumenistreetband.cz</a></p>
 <div class="two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; margin-top: 64px">
 <div><h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 800">Kde jsme hráli</h3><p style="margin: 0">Galerie Portheimka Praha, Sono Centrum Brno, Parkhotel Plzeň, Městské divadlo Zlín, Otevírání pramenů Luhačovice, FEDO Zlín</p></div>
-<div><h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 800">Ke&nbsp;stažení</h3><p style="margin: 0; line-height: 1.9"><a href="https://drive.google.com/drive/folders/1yerjWkvu9x0QzGDzNB2KGl9AsWBo8WBE?usp=sharing">Fotky do&nbsp;tisku</a><br><a href="https://drive.google.com/drive/folders/1krxPISIWcUtWBqLEAdXEu13V9wKZUXGO?usp=sharing">Logo</a><br><a href="https://zahumenistreetband.cz/wp-content/uploads/2026/05/stage-plan-zsb-2026.pdf">Stage plán pro zvukaře, PDF</a></p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 800">Ke&nbsp;stažení</h3><p style="margin: 0; line-height: 1.9"><a href="https://drive.google.com/drive/folders/1yerjWkvu9x0QzGDzNB2KGl9AsWBo8WBE?usp=sharing" target="_blank" rel="noopener">Fotky do&nbsp;tisku</a><br><a href="https://drive.google.com/drive/folders/1krxPISIWcUtWBqLEAdXEu13V9wKZUXGO?usp=sharing" target="_blank" rel="noopener">Logo</a><br><a href="https://zahumenistreetband.cz/wp-content/uploads/2026/05/stage-plan-zsb-2026.pdf" target="_blank" rel="noopener">Stage plán pro zvukaře, PDF</a></p></div>
 </div>
 </div>
 <img loading="lazy" src="img/trombon.jpg" width="1300" height="1462" alt="Pozounista v klobouku hraje mezi lidmi" style="width: 100%; height: 100%; min-height: 420px; object-fit: cover; object-position: 35% 50%">
@@ -189,7 +186,7 @@ html{scroll-behavior:smooth}a:focus-visible,button:focus-visible{outline:3px sol
 
 <footer style="padding: 72px clamp(20px, 5vw, 72px) 56px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 40px">
 <img loading="lazy" src="img/logo.svg" alt="Záhumení Street Band" style="width: 130px; height: 128px">
-<nav aria-label="Sociální sítě" style="display: flex; flex-wrap: wrap; gap: 12px 30px; font-weight: 700"><a href="https://www.facebook.com/zahumenistreetband">Facebook</a><a href="https://www.instagram.com/zahumenistreetband/">Instagram</a><a href="https://www.youtube.com/@zahumenistreetband/videos">YouTube</a><a href="https://open.spotify.com/artist/1hV2CBHR0K5Xvs3EnWrGv3">Spotify</a></nav>
+<nav aria-label="Sociální sítě" style="display: flex; flex-wrap: wrap; gap: 12px 30px; font-weight: 700"><a href="https://www.facebook.com/zahumenistreetband" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/zahumenistreetband/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@zahumenistreetband/videos" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/artist/1hV2CBHR0K5Xvs3EnWrGv3" target="_blank" rel="noopener">Spotify</a></nav>
 </footer>
 </div>
 <script>
@@ -198,17 +195,23 @@ const set=o=>{n.classList.toggle('on',o);b.setAttribute('aria-expanded',o);b.tex
 b.onclick=()=>set(!n.classList.contains('on'));n.onclick=e=>{if(e.target.closest('a'))set(false)};
 addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
 
-// přehrávání přímo na stránce, YouTube se načte až po kliknutí
-const yt=(id,od)=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1'+(od?'&start='+od:'');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';return f};
-const obal=document.getElementById('obal'),obrazek=obal.innerHTML,skladby=[...document.querySelectorAll('[data-od]')];
-let bezi=null;
-const stop=()=>{if(bezi){bezi.f.replaceWith(bezi.a);bezi=null}obal.innerHTML=obrazek;skladby.forEach(a=>a.removeAttribute('aria-current'))};
+// EP se přehrává místo obalu, YouTube se načte až po kliknutí na skladbu
+const obal=document.getElementById('obal'),skladby=[...document.querySelectorAll('[data-od]')];
 document.addEventListener('click',e=>{
-if(e.metaKey||e.ctrlKey||e.shiftKey)return;
-const v=e.target.closest('[data-yt]'),t=e.target.closest('[data-od]');
-if(v){e.preventDefault();stop();const f=yt(v.dataset.yt);f.title=v.getAttribute('aria-label').replace('Přehrát video ','');v.replaceWith(f);bezi={f,a:v};f.focus()}
-if(t){e.preventDefault();stop();const f=yt('10xML7z1EeA',t.dataset.od);f.title='EP Na Prahu New Orleans';obal.replaceChildren(f);t.setAttribute('aria-current','true');if(innerWidth<821)obal.scrollIntoView({block:'center'})}
+const t=e.target.closest('[data-od]');if(!t||e.metaKey||e.ctrlKey||e.shiftKey)return;
+e.preventDefault();
+const f=document.createElement('iframe');
+f.src='https://www.youtube-nocookie.com/embed/10xML7z1EeA?autoplay=1&rel=0&playsinline=1&enablejsapi=1&start='+t.dataset.od;
+f.title='EP Na Prahu New Orleans';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+obal.replaceChildren(f);skladby.forEach(a=>a.toggleAttribute('aria-current',a===t));ztis(f);
+if(innerWidth<821)obal.scrollIntoView({block:'center'})
 });
+// když se pustí jedno video, ostatní se zastaví
+const ztis=krome=>document.querySelectorAll('iframe').forEach(f=>{if(f!==krome)f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','https://www.youtube-nocookie.com')});
+addEventListener('blur',()=>setTimeout(()=>{const f=document.activeElement;if(f&&f.tagName==='IFRAME')ztis(f)}));
+// menu zůstává nahoře, logo se při posunu zmenší
+const hlava=document.querySelector('header'),posun=()=>hlava.classList.toggle('mala',scrollY>90);
+addEventListener('scroll',posun,{passive:true});posun();
 </script>
 </body>
 </html>
