@@ -203,23 +203,22 @@ for i,a in enumerate(ALBA):
     stranka(f'photo-album/{a["slug"]}/',f'{a["nazev"]}, fotky',f'Fotky Záhumení Street Band: {a["nazev"]}, {a["kdy"]}.',f'''<section class="album"><div class="album-uvod"><h1>{E(a['nazev'])}</h1><p>{a['kdy']}</p>{'<p>Foto: '+E(a['foto'])+'</p>' if a.get('foto') else ''}</div>{galerie(a)}<p class="odkazy"><a href="{{R}}photo-album/{n['slug']}/">Další album: {E(n['nazev'])}</a><a href="{{R}}videos/#fotky">Všechna alba</a></p></section>''',sekce='videos/',obraz=url(f['nahled']).replace('{R}',''))
 
 # --- pro pořadatele
-telo='Dobrý den,%0D%0A%0D%0Achtěli bychom vás pozvat na naši akci.%0D%0A%0D%0ADatum a čas:%0D%0AMísto:%0D%0ATyp akce:%0D%0AJak dlouho máte hrát:%0D%0AVenku nebo uvnitř:%0D%0AKontakt:%0D%0A'
 stranka('pro-poradatele/','Pro pořadatele, dixieland na vaši akci','Dixielandová kapela na městské slavnosti, festivaly, svatby, plesy a firemní akce. Kontakt, stage plán, logo a fotky.',f'''<section class="porad">
 <div><h1>Dixieland na vaši akci</h1>
 <p class="velky">Hrajeme na městských slavnostech, festivalech, firemních akcích, svatbách, plesech i soukromých oslavách. Na pódiu, v průvodu i na ulici.</p>
 <p>Napište nám datum, místo a co chystáte. Ozve se vám manažer kapely Marek Herman a domluví s vámi program i cenu.</p>
-<p class="kontakt"><a class="tel-velky" href="tel:+420777574679">777 574 679</a><a href="mailto:info@zahumenistreetband.cz?subject=Popt%C3%A1vka%20vystoupen%C3%AD&amp;body={telo.replace(' ','%20')}">Napsat e-mail s předvyplněnou poptávkou</a></p></div>
+<p class="kontakt"><a class="tel-velky" href="tel:+420777574679">777 574 679</a> <a href="mailto:info@zahumenistreetband.cz">info@zahumenistreetband.cz</a></p>
+<div class="stahnout"><h2>Ke stažení</h2><ul>
+<li><a href="https://drive.google.com/drive/folders/1krxPISIWcUtWBqLEAdXEu13V9wKZUXGO?usp=sharing"{VEN}>Logo kapely</a></li>
+<li><a href="https://drive.google.com/drive/folders/1yerjWkvu9x0QzGDzNB2KGl9AsWBo8WBE?usp=sharing"{VEN}>Promo fotky kapely</a></li>
+<li><a href="{{R}}soubory/stage-plan-zsb-2026.pdf"{VEN}>Stage plán pro zvukaře</a></li></ul></div></div>
 <img src="{{R}}img/megafon.jpg" width="1000" height="1275" alt="Trumpetista s megafonem v předsálí">
 </section>
-<section class="fakta"><h2>Co čekat</h2>
-<dl><dt>Obsazení</dt><dd>Osm hudebníků: pozoun, dvě trubky, klarinet, tuba, banjo, klavír a bicí. Zpíváme.</dd>
-<dt>Program</dt><dd>Hodina, dvě i tři. Vybíráme z {pocet} skladeb podle akce i publika. <a href="{{R}}repertoar/">Repertoár</a></dd>
-<dt>Zvuk</dt><dd>Ozvučení umíme zajistit sami. Když máte vlastního zvukaře, stačí nám tři mikrofony na zpěv a tři odposlechy podle stage plánu.</dd>
-<dt>Kde jsme hráli</dt><dd>Sono Centrum Brno, Parkhotel Plzeň, Galerie Portheimka v Praze, Městské divadlo Zlín, Kongresové centrum Zlín, FEDO Zlín, Barum Czech Rally Zlín, Otevírání pramenů Luhačovice, Valašské záření Vsetín. <a href="{{R}}kdy-hrajeme/">Přehled koncertů</a></dd></dl></section>
-<section class="stahnout"><h2>Ke stažení</h2><ul>
-<li><a href="https://drive.google.com/drive/folders/1krxPISIWcUtWBqLEAdXEu13V9wKZUXGO?usp=sharing"{VEN}>Logo kapely</a> <span>složka na Google Disku</span></li>
-<li><a href="https://drive.google.com/drive/folders/1yerjWkvu9x0QzGDzNB2KGl9AsWBo8WBE?usp=sharing"{VEN}>Promo fotky kapely</a> <span>složka na Google Disku</span></li>
-<li><a href="{{R}}soubory/stage-plan-zsb-2026.pdf"{VEN}>Stage plán pro zvukaře</a> <span>PDF, A4</span></li></ul></section>''')
+<section class="fakta" aria-label="Informace o vystoupení">
+<dl><dt>Obsazení</dt><dd>Pozoun, dvě trumpety, klarinet, tuba, banjo, klavír a bicí.</dd>
+<dt>Program</dt><dd>Hodina, dvě nebo tři. Vybíráme z více než 50 skladeb podle typu akce i publika. <a href="{{R}}repertoar/">Náš repertoár</a></dd>
+<dt>Zvuk</dt><dd>Ozvučení můžeme zajistit sami. Disponujeme vlastní aparaturou pro ozvučení menších akcí a oslav. Pokud máte vlastního zvukaře, zde je <a href="{{R}}soubory/stage-plan-zsb-2026.pdf"{VEN}>stage plán ke stažení</a>.</dd>
+<dt>Kde jsme hráli</dt><dd>Sono Centrum Brno, Parkhotel Plzeň, Galerie Portheimka v Praze, Městské divadlo Zlín, Kongresové centrum Zlín, FEDO Zlín, Barum Czech Rally Zlín, Otevírání pramenů Luhačovice, Valašské záření Vsetín a další. <a href="{{R}}kdy-hrajeme/">Kompletní přehled koncertů</a></dd></dl></section>''')
 
 # --- kontakt
 stranka('kontakt/','Kontakt, Záhumení Street Band','Kontakt na manažera kapely Záhumení Street Band: Marek Herman, 777 574 679, info@zahumenistreetband.cz.',f'''<section class="kon"><h1>Kontakt</h1>
