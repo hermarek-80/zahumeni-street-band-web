@@ -35,7 +35,7 @@ img{display:block}
 .obal{margin-top:-110px;aspect-ratio:1;background:#000}.obal img,.obal iframe{width:100%;height:100%;border:0;display:block}
 .ep-text{padding-top:60px}.ep h2{margin:0;font:400 clamp(42px,5vw,72px)/1.02 "Abril Fatface",serif}.ep p{margin:20px 0 28px;max-width:32em;color:#e2e2e2}
 .ep ol{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--linka)}.ep ol a{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-top:1px solid var(--linka);font-size:20px;font-weight:700;text-decoration:none}.ep ol a span+span{color:var(--zlata)}
-.ep ol a[aria-current]{color:var(--zlata)}.ep h3{margin:32px 0 10px;font-size:18px;font-weight:500}.sluzby{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px 30px;font-size:20px;font-weight:800}
+.ep ol a[aria-current]{color:var(--zlata)}.ep h3,.ep .jinde{margin:32px 0 10px;font-size:18px;font-weight:500}.pod main .ep .jinde{font:500 18px/1.55 Raleway,sans-serif}.sluzby{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px 30px;font-size:20px;font-weight:800}
 .videa{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:40px;padding:0 var(--okraj) 130px 0;align-items:start}.videa figure{margin:0 0 34px}
 .videa h2{grid-column:1/-1;margin:0;padding-left:var(--okraj);font-size:clamp(34px,3.7vw,56px);line-height:1.06;font-weight:900}.videa iframe{display:block;background:#000;width:100%;aspect-ratio:16/9;border:0}
 .videa figcaption{padding-top:14px;font:400 26px/1.15 "Abril Fatface",serif}.videa>figure figcaption{padding-left:var(--okraj);font-size:clamp(30px,3.2vw,46px)}.videa p{margin:0;font-weight:700}
@@ -48,7 +48,8 @@ img{display:block}
 .ep{padding-bottom:84px;gap:0}.obal{margin-top:-60px}.ep-text{padding-top:40px}.videa{padding:0 0 84px;gap:0}.videa h2{margin-bottom:28px}.videa figcaption,.videa>figure figcaption{padding-left:var(--okraj);font-size:28px}.videa p{padding-left:var(--okraj)}
 }
 @media(min-width:821px){.chvile .c{order:4}.chvile .d{order:3;grid-column:1/8}.chvile .d>:not(img){margin-left:var(--okraj)}.chvile .c{grid-column:8/13;padding:0 var(--okraj) 0 0;margin-top:140px}.chvile .d{margin-top:0}}
-html{scroll-behavior:smooth}a:focus-visible,button:focus-visible{outline:3px solid #c9a24b;outline-offset:4px}
+html{scroll-behavior:smooth}a:focus-visible,button:focus-visible{outline:3px solid #c9a24b;outline-offset:4px}.fotky a:focus-visible{outline-offset:-3px;position:relative}
+:is(.archiv,.onas,.kdo,.porad,.fakta,.clen,.rep,.alba,.vznik,.album-pas,#kapela,#poradatele,#repertoar) a:focus-visible{outline-color:#7a5b14}
 
 /* ---------- společné ---------- */
 body{font:500 18px/1.55 Raleway,sans-serif;font-feature-settings:'lnum';color:#fff;overflow-x:clip}

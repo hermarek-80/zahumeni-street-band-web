@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
 """Sestaví celý web ze složek obsah/ a sablony/. Spuštění: python3 build.py
 Pro ostrý web: python3 build.py --ostre (povolí vyhledávače)."""
-import json,re,sys,shutil,html,hashlib
+import json,re,sys,html,hashlib,struct
 from pathlib import Path
-from datetime import date
+from datetime import date,datetime,timezone
+from zoneinfo import ZoneInfo
+PRAHA=ZoneInfo('Europe/Prague')
 Z=Path(__file__).parent
 OSTRE='--ostre' in sys.argv
 VER={f:hashlib.md5((Z/f).read_bytes()).hexdigest()[:8] for f in('styl.css','web.js')}  # po změně si prohlížeč stáhne nový soubor
 WEB='https://zahumenistreetband.cz/'
+NAHLED='https://hermarek-80.github.io/zahumeni-street-band-web/'
+OBRAZY=WEB if OSTRE else NAHLED   # náhledové obrázky pro sdílení musí ležet tam, kde web právě běží
 STARE=WEB+'wp-content/uploads/'   # alba z let 2024 a 2025 zůstávají na hostingu
 data=lambda n:json.loads((Z/'obsah'/f'{n}.json').read_text('utf-8'))
 K,REP,ALBA,CLEN=data('koncerty'),data('repertoar'),data('alba'),data('clenove')
 K.sort(key=lambda k:(k['datum'],k['cas'].zfill(5)),reverse=True)
-DNES=date.today().isoformat()
+DNES=datetime.now(PRAHA).date().isoformat()
 MES='ledna února března dubna května června července srpna září října listopadu prosince'.split()
 DNY='pondělí úterý středa čtvrtek pátek sobota neděle'.split()
 E=lambda t:html.escape(t,quote=False)
@@ -20,6 +24,33 @@ A=lambda t:html.escape(t,quote=True)
 D=lambda k:date.fromisoformat(k['datum'])
 kratce=lambda k:f"{D(k).day}. {D(k).month}."
 dlouze=lambda k:f"{D(k).day}. {MES[D(k).month-1]} {D(k).year}"
+def zacatek(k):
+    """Začátek koncertu v pražském čase včetně letního času, nebo None, když čas neznáme. U dvou časů platí první."""
+    m=re.match(r'(\d{1,2}):(\d\d)',k['cas'])
+    return datetime(D(k).year,D(k).month,D(k).day,int(m[1]),int(m[2]),tzinfo=PRAHA) if m else None
+
+def rozmery(p):
+    """Šířka a výška JPG ze souboru, bez dalších knihoven."""
+    b=(Z/p).read_bytes();i=2
+    while i<len(b):
+        znacka,delka=b[i+1],struct.unpack('>H',b[i+2:i+4])[0]
+        if 0xC0<=znacka<=0xCF and znacka not in(0xC4,0xC8,0xCC): v,s=struct.unpack('>HH',b[i+5:i+9]);return s,v
+        i+=2+delka
+    raise ValueError(p)
+
+# WebP připravuje fotky.py. Když se JPG od té doby změnil, použije se raději JPG.
+WEBP={p:z for p,z in data('webp').items() if (Z/p).exists() and hashlib.md5((Z/p).read_bytes()).hexdigest()[:8]==z['otisk']}
+SIZES={'ulice':'(max-width: 820px) 125vw, 1700px'}   # ostatní zmenšeniny jsou portréty v mřížce členů
+def webp(t):
+    """Ve značkách <img> vymění JPG za WebP. Odkazy na velké fotky a obrázky pro sdílení zůstávají v JPG."""
+    def znacka(m):
+        x=m[0]
+        if 'srcset=' not in x and (s:=re.search(r'src="([^"]*?)(img/([\w-]+)\.jpg)"',x)) and (z:=WEBP.get(s[2],{})).get('mensi') and (s[3] in SIZES or 'data-mrizka' in x):
+            R,p,n=s.groups();velka=p[:-3]+('webp' if z.get('webp') else 'jpg')
+            x=x.replace(s[0],f'{s[0]} srcset="{R}img/{n}-{z["mensi"]}.webp {z["mensi"]}w, {R}{velka} {z["w"]}w" sizes="{SIZES.get(n,"(max-width: 820px) 50vw, 25vw")}"')
+        x=x.replace(' data-mrizka','')
+        return re.sub(r'(img/[\w/-]+)\.jpg',lambda q:q[1]+'.webp' if WEBP.get(q[0],{}).get('webp') else q[0],x)
+    return re.sub(r'<img\b[^>]*>',znacka,t)
 VEN=' target="_blank" rel="noopener"'
 
 def nb(t):
@@ -32,15 +63,17 @@ def nb(t):
     return ''.join(x if x.startswith('<') else u(x) for x in p)
 
 MENU=[('kdy-hrajeme/','Koncerty'),('o-nas/','Kapela'),('repertoar/','Repertoár'),('ep-na-prahu-new-orleans/','EP'),('videos/','Foto a video'),('pro-poradatele/','Pro pořadatele'),('kontakt/','Kontakt')]
-KAPELA={"@type":"MusicGroup","@id":WEB+"#kapela","name":"Záhumení Street Band","url":WEB,"genre":["Dixieland","Tradiční jazz"],"foundingDate":"2019-12","foundingLocation":"Hvozdná","image":WEB+"img/louka-1200.jpg","logo":WEB+"img/ikona.png","email":"info@zahumenistreetband.cz","telephone":"+420777574679","member":[{"@type":"Person","name":c['jmeno']} for c in CLEN],"sameAs":["https://www.facebook.com/zahumenistreetband","https://www.instagram.com/zahumenistreetband/","https://www.youtube.com/@zahumenistreetband","https://open.spotify.com/artist/1hV2CBHR0K5Xvs3EnWrGv3","https://music.apple.com/cz/artist/1833264790"]}
+KAPELA={"@type":"MusicGroup","@id":WEB+"#kapela","name":"Záhumení Street Band","url":WEB,"genre":["Dixieland","Tradiční jazz"],"foundingDate":"2019-12","foundingLocation":{"@type":"Place","name":"Hvozdná"},"image":WEB+"img/louka-1200.jpg","logo":WEB+"img/logo-512.png","email":"info@zahumenistreetband.cz","telephone":"+420777574679","member":[{"@type":"Person","name":c['jmeno']} for c in CLEN],"sameAs":["https://www.facebook.com/zahumenistreetband","https://www.instagram.com/zahumenistreetband/","https://www.youtube.com/@zahumenistreetband","https://open.spotify.com/artist/1hV2CBHR0K5Xvs3EnWrGv3","https://music.apple.com/cz/artist/1833264790"]}
 STRANKY=[]
-def stranka(cesta,titul,popis,obsah,sekce='',ld=None,obraz='img/louka-1200.jpg',trida='pod',index=True):
+def stranka(cesta,titul,popis,obsah,sekce='',ld=None,obraz='img/louka-1200.jpg',popis_obr='Sedm členů kapely s nástroji na louce nad Hvozdnou',rozmer=None,trida='pod',index=True):
     R='../'*cesta.count('/') or './'
     if cesta=='404.html': R='/' if OSTRE else '/zahumeni-street-band-web/'
     nav=''.join(f'<a href="{R}{h}"'+(' aria-current="page"' if h==cesta else ' class="tu"' if h==sekce else '')+f'>{n}</a>' for h,n in MENU)
     ld=[KAPELA]+(ld or []) if cesta in('','o-nas/') else (ld or [])
     robots='' if OSTRE and index else '<meta name="robots" content="noindex">\n'
-    obr=obraz if obraz.startswith('http') else WEB+obraz
+    obr=obraz if obraz.startswith('http') else OBRAZY+obraz
+    sirka,vyska=rozmer or rozmery(obraz)
+    karta='summary_large_image' if sirka>vyska*1.2 else 'summary'   # fotky na výšku a čtverec by velká karta ořízla
     t=f'''<!doctype html>
 <html lang="cs">
 <head>
@@ -50,9 +83,11 @@ def stranka(cesta,titul,popis,obsah,sekce='',ld=None,obraz='img/louka-1200.jpg',
 <meta name="description" content="{A(popis)}">
 {robots}<link rel="canonical" href="{WEB}{cesta}">
 <meta property="og:type" content="website"><meta property="og:locale" content="cs_CZ"><meta property="og:site_name" content="Záhumení Street Band">
-<meta property="og:title" content="{A(titul)}"><meta property="og:description" content="{A(popis)}"><meta property="og:url" content="{WEB}{cesta}"><meta property="og:image" content="{obr}">
+<meta property="og:title" content="{A(titul)}"><meta property="og:description" content="{A(popis)}"><meta property="og:url" content="{WEB}{cesta}"><meta property="og:image" content="{obr}"><meta property="og:image:width" content="{sirka}"><meta property="og:image:height" content="{vyska}"><meta property="og:image:alt" content="{A(popis_obr)}">
+<meta name="twitter:card" content="{karta}"><meta name="twitter:title" content="{A(titul)}"><meta name="twitter:description" content="{A(popis)}"><meta name="twitter:image" content="{obr}"><meta name="twitter:image:alt" content="{A(popis_obr)}">
 <meta name="theme-color" content="#0b0b0b">
-<link rel="icon" href="{R}img/ikona.png">
+<link rel="icon" type="image/png" sizes="96x96" href="{R}img/ikona-96.png">
+<link rel="apple-touch-icon" href="{R}img/apple-touch-icon.png">
 <link rel="preload" href="{R}fonts/raleway-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{R}styl.css?{VER['styl.css']}">
 {'<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":ld},ensure_ascii=False)+'</script>' if ld else ''}
@@ -61,9 +96,9 @@ def stranka(cesta,titul,popis,obsah,sekce='',ld=None,obraz='img/louka-1200.jpg',
 <a class="preskocit" href="#obsah">Přejít na obsah</a>
 <header>
 <a class="znak" href="{R}" aria-label="Záhumení Street Band, úvod"><img src="{R}img/logo.svg" width="150" height="148" alt=""></a>
-<nav class="nav" id="menu" aria-label="Hlavní menu">{nav}</nav>
 <a class="tel" href="tel:+420777574679">Zavolat</a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav class="nav" id="menu" aria-label="Hlavní menu">{nav}</nav>
 </header>
 <main id="obsah">
 {obsah}
@@ -78,10 +113,10 @@ def stranka(cesta,titul,popis,obsah,sekce='',ld=None,obraz='img/louka-1200.jpg',
 </html>
 '''.replace('{R}',R)
     t=re.sub(r'(</(?:a|dt|dd|li|h2|h3)>)(?=<(?:a|dt|dd|li|p|ol)\b)',r'\1 ',t)  # mezery pro čtečky a vyhledávače
-    f=Z/(cesta if cesta.endswith('.html') else cesta+'index.html');f.parent.mkdir(parents=True,exist_ok=True);f.write_text(nb(t).replace('777 574 679','777\u00a0574\u00a0679'),'utf-8')
+    f=Z/(cesta if cesta.endswith('.html') else cesta+'index.html');f.parent.mkdir(parents=True,exist_ok=True);f.write_text(nb(webp(t)).replace('777 574 679','777\u00a0574\u00a0679'),'utf-8')
     if cesta!='404.html': STRANKY.append(cesta)
 
-def url(p): return p if p.startswith('img/') and False else ('{R}'+p if p.startswith('img/') else STARE+p)
+def url(p): return ('{R}'+p if p.startswith('img/') else STARE+p)
 def yt(i,t): return f'<iframe data-video loading="lazy" src="https://www.youtube-nocookie.com/embed/{i}?rel=0&amp;playsinline=1&amp;enablejsapi=1" title="{A(t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'
 def galerie(a,kolik=None,od=0):
     fs=a['fotky'] if kolik is None else [a['fotky'][a['titulni']]]+[f for i,f in enumerate(a['fotky']) if i!=a['titulni']][:kolik-1]
@@ -102,7 +137,8 @@ roky=[]
 for r in sorted({k['datum'][:4] for k in K if k['datum']<DNES},reverse=True):
     roky.append(f'<section class="rok" data-rok="{r}"><h3>{r}</h3><ol>'+'\n'.join(maly(k) for k in K if k['datum'][:4]==r and k['datum']<DNES)+'</ol></section>')
 def ldk(k):
-    d={"@type":"MusicEvent","name":f"Záhumení Street Band: {k['nazev']}","startDate":k['datum']+('T'+k['cas'][:5].zfill(5) if k['cas'] else ''),"eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":k['misto'],"address":k['misto']},"performer":{"@type":"MusicGroup","name":"Záhumení Street Band","url":WEB},"image":WEB+"img/louka-1200.jpg"}
+    d={"@type":"MusicEvent","name":f"Záhumení Street Band: {k['nazev']}","startDate":z.isoformat() if (z:=zacatek(k)) else k['datum'],"eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":k['misto'],"address":k['misto']},"performer":{"@type":"MusicGroup","name":"Záhumení Street Band","url":WEB},"image":WEB+"img/louka-1200.jpg"}
+    if k['datum']>=DNES: d['eventStatus']='https://schema.org/EventScheduled'   # pro odehrané akce Schema.org žádný stav nemá, poznají se podle startDate
     if k.get('detail'): d['url']=WEB+'event/'+k['detail']+'/'
     return d
 stranka('kdy-hrajeme/','Kdy hrajeme, koncerty Záhumení Street Band','Termíny koncertů dixielandové kapely Záhumení Street Band a přehled míst, kde jsme už hráli.',f'''<section class="terminy">
@@ -119,13 +155,14 @@ stranka('kdy-hrajeme/','Kdy hrajeme, koncerty Záhumení Street Band','Termíny 
 for k in K:
     if not k.get('detail'): continue
     minule=k['datum']<DNES;a=AL.get(k.get('album'))
-    od=k['cas'][:5].strip().zfill(5).replace(':','') if k['cas'] else ''
     dalsi=[x for x in bud if x is not k][:3]
     ics=''
     if not minule:
-        den=k['datum'].replace('-','');c=f"DTSTART;TZID=Europe/Prague:{den}T{od}00" if od else f"DTSTART;VALUE=DATE:{den}"
+        utc=lambda t:t.astimezone(timezone.utc).strftime('%Y%m%dT%H%M%SZ');od=zacatek(k)
+        c='DTSTART:'+utc(od) if od else 'DTSTART;VALUE=DATE:'+k['datum'].replace('-','')
+        cist=lambda t:re.sub(r'([\\;,])',r'\\\1',t)
         p=Z/'event'/k['detail'];p.mkdir(parents=True,exist_ok=True)
-        (p/'koncert.ics').write_text('\r\n'.join(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Zahumeni Street Band//CS','BEGIN:VEVENT',f"UID:{k['detail']}@zahumenistreetband.cz",f"DTSTAMP:20261229T120000Z",c]+(['DURATION:PT2H'] if od else [])+[f"SUMMARY:Záhumení Street Band: {k['nazev']}",'LOCATION:'+k['misto'].replace(',','\\,'),f"URL:{WEB}event/{k['detail']}/",'END:VEVENT','END:VCALENDAR',''],),'utf-8')
+        (p/'koncert.ics').write_text('\r\n'.join(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Zahumeni Street Band//CS','BEGIN:VEVENT',f"UID:{k['detail']}@zahumenistreetband.cz",'DTSTAMP:'+utc(datetime.now(timezone.utc)),c]+(['DURATION:PT2H'] if od else [])+["SUMMARY:Záhumení Street Band: "+cist(k['nazev']),'LOCATION:'+cist(k['misto']),f"URL:{WEB}event/{k['detail']}/",'END:VEVENT','END:VCALENDAR','']),'utf-8',newline='')
         ics=f'<a class="jenbud" href="koncert.ics">Přidat do kalendáře</a>'
     al=''
     for s in (k.get('album'),):
@@ -162,15 +199,15 @@ stranka('o-nas/','O kapele, Záhumení Street Band z Hvozdné','Jak vznikla dixi
 </section>
 <section class="kdo" id="clenove">
 <h2>Kdo hraje</h2>
-<ul>{''.join(f'<li><a href="{{R}}o-nas/{c["slug"]}/"><img loading="lazy" src="{{R}}img/{c["slug"]}.jpg" width="1000" height="1500" alt="{A(c["jmeno"])}"><strong>{E(c["jmeno"])}</strong> <span>{E(c["nastroj"])}</span></a></li>' for c in CLEN)}</ul>
+<ul>{''.join(f'<li><a href="{{R}}o-nas/{c["slug"]}/"><img data-mrizka loading="lazy" src="{{R}}img/{c["slug"]}.jpg" width="{rozmery(f"img/{c['slug']}.jpg")[0]}" height="{rozmery(f"img/{c['slug']}.jpg")[1]}" alt="{A(c["jmeno"])}"><strong>{E(c["jmeno"])}</strong> <span>{E(c["nastroj"])}</span></a></li>' for c in CLEN)}</ul>
 </section>''')
 for c in CLEN:
     stranka(f'o-nas/{c["slug"]}/',f'{c["jmeno"]}, {c["nastroj"]}',f'{c["jmeno"]} ({c["nastroj"]}) ze Záhumení Street Band: jak se dostal k nástroji, co rád hraje a na který koncert vzpomíná.',f'''<article class="clen">
-<img src="{{R}}img/{c['slug']}.jpg" width="1000" height="1500" alt="{A(c['jmeno'])}, {A(c['nastroj'])}"{' class="sirsi"' if c['slug']=='jaroslav-derka' else ''}>
+<img src="{{R}}img/{c['slug']}.jpg" width="{rozmery(f'img/{c["slug"]}.jpg')[0]}" height="{rozmery(f'img/{c["slug"]}.jpg')[1]}" alt="{A(c['jmeno'])}, {A(c['nastroj'])}"{' class="sirsi"' if c['slug']=='jaroslav-derka' else ''}>
 <div><p class="nastroj">{E(c['nastroj'][0].upper()+c['nastroj'][1:])}</p><h1>{E(c['jmeno'])}</h1>
 {''.join(f'<h2>{E(q["o"])}</h2><p>{E(q["r"])}</p>' for q in c['odpovedi'])}
 <p class="vedle"><a href="{{R}}o-nas/#clenove">Zpět na seznam členů</a></p></div>
-</article>''',sekce='o-nas/',obraz=f'img/{c["slug"]}.jpg')
+</article>''',sekce='o-nas/',obraz=f'img/{c["slug"]}.jpg',popis_obr=f'{c["jmeno"]}, {c["nastroj"]}')
 
 # --- repertoár
 pocet=sum(len(g['skladby']) for g in REP)
@@ -181,14 +218,14 @@ stranka('repertoar/','Repertoár, tradiční jazz a české písničky','Skladby
 
 # --- EP
 u=(Z/'sablony/uvod.html').read_text('utf-8');ep=re.search(r'<section id="ep".*?</section>',u,re.S).group(0)
-ep=re.sub(r'<h2>(.*?)</h2>',r'<h1>\1</h1>',ep,count=1);ep=re.sub(r'<p>Naše první EP.*?</p>','<p>Naše první EP. Pět skladeb, čtrnáct minut. Vyberte skladbu a hned ji uslyšíte.</p>',ep,flags=re.S);ep=re.sub(r'\n<p><a href="\{R\}ep-na.*?</p>','',ep)
+ep=re.sub(r'<h2>(.*?)</h2>',r'<h1>\1</h1>',ep,count=1);ep=re.sub(r'<p>Naše první EP.*?</p>','<p>Naše první EP. Pět skladeb, čtrnáct minut. Vyberte skladbu a hned ji uslyšíte.</p>',ep,flags=re.S);ep=ep.replace('<h3>Poslechnout jinde</h3>','<h2 class="jinde">Poslechnout jinde</h2>');ep=re.sub(r'\n<p><a href="\{R\}ep-na.*?</p>','',ep)
 stranka('ep-na-prahu-new-orleans/','Na Prahu New Orleans, EP Záhumení Street Band','První EP dixielandové kapely z Hvozdné. Pět skladeb k poslechu, Spotify, Apple Music, Tidal a YouTube.',ep+f'''
 <section class="vznik">
 <img loading="lazy" src="{{R}}img/lovka-2025.jpg" width="1600" height="992" alt="David Dominik zpívá na křtu EP v areálu Lovka">
 <div><h2>Jak EP vzniklo</h2>
 <p>Natočili jsme ho v listopadu 2024 ve zlínském Studiu V a pokřtili 1. srpna 2025 v areálu Lovka ve Hvozdné. Ve stejném studiu nahrávali i Mňága a Žďorp, Buty nebo AG Flek. Kmotry EP jsou ředitel ZUŠ Morava Libor Mikl a starosta Hvozdné Josef Říha. <a href="{{R}}event/krest-alba-na-prahu-new-orleans/">Fotky z křtu</a></p>
 <dl><dt>Hrají</dt><dd>David Dominik, Martin Cuřín, Jaroslav Chlud, Kryštof Březík, Tomáš Kozmík, Štěpán Dominik, Marek Herman ml., Jaroslav Derka j. h.</dd><dt>Zvuk</dt><dd>Marcel Gabriel, Studio V</dd><dt>Mastering</dt><dd>Adam Karlík, Studio SONO</dd></dl></div>
-</section>''',obraz='img/obal.jpg',ld=[{"@type":"MusicAlbum","name":"Na Prahu New Orleans","albumReleaseType":"https://schema.org/EPRelease","datePublished":"2025","byArtist":{"@type":"MusicGroup","name":"Záhumení Street Band","url":WEB},"image":WEB+"img/obal.jpg","track":[{"@type":"MusicRecording","name":n} for n in ("Sweet Sue / Trochu v hlavě mám","Mackie Messer","Down By the Riverside","Starej pán","Tiger Rag")]}])
+</section>''',obraz='img/obal.jpg',popis_obr='Obal EP Na Prahu New Orleans',ld=[{"@type":"MusicAlbum","name":"Na Prahu New Orleans","albumReleaseType":"https://schema.org/EPRelease","datePublished":"2025","byArtist":{"@type":"MusicGroup","name":"Záhumení Street Band","url":WEB},"image":WEB+"img/obal.jpg","track":[{"@type":"MusicRecording","name":n} for n in ("Sweet Sue / Trochu v hlavě mám","Mackie Messer","Down By the Riverside","Starej pán","Tiger Rag")]}])
 
 # --- foto a video
 V=[('Oqnxk0VYUdI','Marnivá sestřenice','Letní koncert na Lovce, červenec 2026'),('QkJVj3fCU-U','Až nám bude dvakrát tolik','Letní koncert na Lovce, červenec 2026'),('LISwvfaxLUM','V Sono Centru Brno','Turné s Kristiánem Šebkem, říjen 2026'),('YBv7iDwkvSM','Tiger Rag','Natáčení ve zlínském Studiu V'),('TmAZvMRVC4U','Kdo jsme a jak kapela vznikla','Natočeno se ZUŠ Morava')]
@@ -200,8 +237,8 @@ stranka('videos/','Foto a video, Záhumení Street Band','Videa z koncertů a ze
 </section>
 <section class="alba" id="fotky"><h2>Fotky</h2><ul>{''.join(map(karta,ALBA))}</ul></section>''')
 for i,a in enumerate(ALBA):
-    n=ALBA[(i+1)%len(ALBA)];f=a['fotky'][a['titulni']]
-    stranka(f'photo-album/{a["slug"]}/',f'{a["nazev"]}, fotky',f'Fotky Záhumení Street Band: {a["nazev"]}, {a["kdy"]}.',f'''<section class="album"><div class="album-uvod"><h1>{E(a['nazev'])}</h1><p>{a['kdy']}</p>{'<p>Foto: '+E(a['foto'])+'</p>' if a.get('foto') else ''}</div>{galerie(a)}<p class="odkazy"><a href="{{R}}photo-album/{n['slug']}/">Další album: {E(n['nazev'])}</a><a href="{{R}}videos/#fotky">Všechna alba</a></p></section>''',sekce='videos/',obraz=url(f['nahled']).replace('{R}',''))
+    n=ALBA[(i+1)%len(ALBA)];f=a['fotky'][a['titulni']];mistni=f['foto'].startswith('img/')
+    stranka(f'photo-album/{a["slug"]}/',f'{a["nazev"]}, fotky',f'Fotky Záhumení Street Band: {a["nazev"]}, {a["kdy"]}.',f'''<section class="album"><div class="album-uvod"><h1>{E(a['nazev'])}</h1><p>{a['kdy']}</p>{'<p>Foto: '+E(a['foto'])+'</p>' if a.get('foto') else ''}</div>{galerie(a)}<p class="odkazy"><a href="{{R}}photo-album/{n['slug']}/">Další album: {E(n['nazev'])}</a><a href="{{R}}videos/#fotky">Všechna alba</a></p></section>''',sekce='videos/',obraz=f['foto'] if mistni else url(f['nahled']),popis_obr=f'{a["nazev"]}, {a["kdy"]}',rozmer=None if mistni else (f['w'],f['h']))
 
 # --- pro pořadatele
 stranka('pro-poradatele/','Pro pořadatele, dixieland na vaši akci','Dixielandová kapela na městské slavnosti, festivaly, svatby, plesy a firemní akce. Kontakt, stage plán, logo a fotky.',f'''<section class="porad">
@@ -234,15 +271,17 @@ stranka('404.html','Stránka nenalezena, Záhumení Street Band','Tahle stránka
 (Z/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {WEB}sitemap.xml\n')
 mam={k['detail'] for k in K if k.get('detail')}
 STAR=json.loads((Z/'obsah/stare-adresy.json').read_text('utf-8'))
-pres=[f'Redirect 301 /event/{s}/ {"/event/"+c+"/" if c else "/kdy-hrajeme/"}' for s,c in STAR['akce'].items() if s not in mam]
+pres=[f'RedirectMatch 301 ^/event/{s}/?$ {"/event/"+c+"/" if c else "/kdy-hrajeme/"}' for s,c in STAR['akce'].items() if s not in mam]
 (Z/'.htaccess').write_text('''# vygenerováno skriptem build.py
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 Options -Indexes
 AddType text/calendar .ics
+AddType image/webp .webp
 <IfModule mod_expires.c>
 ExpiresActive On
 ExpiresByType image/jpeg "access plus 1 month"
+ExpiresByType image/webp "access plus 1 month"
 ExpiresByType image/svg+xml "access plus 1 month"
 ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>
