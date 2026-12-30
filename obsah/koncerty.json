@@ -88,7 +88,7 @@
   "nazev": "Turné s Kristiánem Šebkem",
   "misto": "Brno, Sono Centrum",
   "detail": "kristian-sebek-a-slawinski-orchestra-na-turne",
-  "text": "S Kristiánem Šebkem a Slawinski Orchestra jsme odehráli pět koncertů: třikrát Sono Centrum v Brně, potom Zlín a Plzeň. Ten zlínský 24. října byl naše sté vystoupení.",
+  "text": "S Kristiánem Šebkem a Slawinski Orchestra jsme odehráli pět koncertů: třikrát Sono Centrum v Brně, potom Zlín a Plzeň.",
   "album": "turne-kristian-sebek-2026",
   "video": "LISwvfaxLUM"
  },
@@ -131,8 +131,8 @@
  },
  {
   "datum": "2026-07-26",
-  "cas": "",
-  "nazev": "Pomáhejme společně",
+  "cas": "18:00",
+  "nazev": "Pomáhejme společně, benefiční akce",
   "misto": "Lukov, hřiště"
  },
  {
@@ -146,14 +146,14 @@
  },
  {
   "datum": "2026-06-07",
-  "cas": "",
+  "cas": "13:00",
   "nazev": "Firemní akce AWL",
   "misto": "Otrokovice, Lanáček"
  },
  {
   "datum": "2026-06-04",
-  "cas": "",
-  "nazev": "Soukromá akce",
+  "cas": "15:00",
+  "nazev": "Concours d’Elegance",
   "misto": "Zlín, Čiperova vila"
  },
  {
@@ -164,19 +164,19 @@
  },
  {
   "datum": "2026-05-08",
-  "cas": "",
+  "cas": "18:00",
   "nazev": "Soukromá akce",
   "misto": "Zlín-Kostelec"
  },
  {
   "datum": "2026-04-25",
-  "cas": "",
+  "cas": "16:30",
   "nazev": "Svatba",
   "misto": "Slušovice"
  },
  {
   "datum": "2026-04-25",
-  "cas": "",
+  "cas": "11:00",
   "nazev": "Chutě Zlínského kraje",
   "misto": "Zlín, Čiperova vila"
  },
@@ -198,21 +198,21 @@
  },
  {
   "datum": "2026-03-20",
-  "cas": "",
+  "cas": "17:30",
   "nazev": "Soukromá akce",
   "misto": "Zlín"
  },
  {
   "datum": "2026-01-31",
-  "cas": "",
+  "cas": "15:00",
   "nazev": "Soukromá oslava",
   "misto": "Zlín-Malenovice"
  },
  {
   "datum": "2025-12-20",
-  "cas": "",
-  "nazev": "Předvánoční koncert v Alzheimer Home",
-  "misto": "Zlín"
+  "cas": "10:00",
+  "nazev": "Předvánoční vystoupení",
+  "misto": "Zlín, Alzheimer Home"
  },
  {
   "datum": "2025-11-29",
@@ -223,7 +223,7 @@
  {
   "datum": "2025-11-23",
   "cas": "17:00",
-  "nazev": "Koncert VDO Zlín",
+  "nazev": "Podzimní koncert VDO",
   "misto": "Zlín, Kongresové centrum"
  },
  {
@@ -234,14 +234,14 @@
  },
  {
   "datum": "2025-10-04",
-  "cas": "16:00",
+  "cas": "15:00",
   "nazev": "Svatba",
-  "misto": "Kostelec u Zlína"
+  "misto": "Zlín-Kostelec"
  },
  {
   "datum": "2025-08-03",
   "cas": "15:00",
-  "nazev": "Hospůdka Na Moštárně",
+  "nazev": "50 let Hospůdky Na Moštárně",
   "misto": "Neubuz"
  },
  {
@@ -250,14 +250,14 @@
   "nazev": "Křest EP Na Prahu New Orleans",
   "misto": "Hvozdná, areál Lovka",
   "detail": "krest-alba-na-prahu-new-orleans",
-  "text": "První vlastní nahrávku jsme pokřtili doma, v areálu Lovka ve Hvozdné. Na tenhle večer vzpomíná nejraději skoro celá kapela.",
+  "text": "První vlastní nahrávku jsme pokřtili doma, v areálu Lovka ve Hvozdné. Bylo to naše sedmdesáté vystoupení a na tenhle večer vzpomíná nejraději skoro celá kapela.",
   "album": "krest-alba-hvozdna-1-8-2025"
  },
  {
   "datum": "2025-06-29",
   "cas": "11:00",
   "nazev": "50 let kněžství o. Františka",
-  "misto": "Štípa"
+  "misto": "Zlín-Štípa, u farního domu"
  },
  {
   "datum": "2025-06-01",
@@ -273,7 +273,7 @@
  },
  {
   "datum": "2025-05-17",
-  "cas": "",
+  "cas": "16:00",
   "nazev": "Soukromá oslava",
   "misto": "Trnava u Zlína"
  },
@@ -302,7 +302,7 @@
   "datum": "2025-03-30",
   "cas": "17:00",
   "nazev": "Tradiční lidová pouť",
-  "misto": "Zlín-Louky"
+  "misto": "Zlín-Louky, náves"
  },
  {
   "datum": "2025-02-08",
@@ -312,7 +312,7 @@
  },
  {
   "datum": "2025-02-01",
-  "cas": "16:00",
+  "cas": "18:30",
   "nazev": "Soukromá oslava",
   "misto": "Kašava"
  },
@@ -320,22 +320,16 @@
   "datum": "2025-01-11",
   "cas": "19:00",
   "nazev": "Farní ples",
-  "misto": "Slušovice",
+  "misto": "Slušovice, Nová sokolovna",
   "detail": "farni-ples",
   "text": "Farní ples ve Slušovicích. V lednu 2027 se tam vracíme.",
   "album": "farni-ples-slusovice-2025"
  },
  {
   "datum": "2024-12-07",
-  "cas": "18:00",
+  "cas": "17:00",
   "nazev": "Poslední leč",
-  "misto": "Ublo"
- },
- {
-  "datum": "2024-12-07",
-  "cas": "11:00",
-  "nazev": "Mikulášský jarmark",
-  "misto": "Fryšták, náměstí"
+  "misto": "Ublo, Hospoda U Zemské osy"
  },
  {
   "datum": "2024-10-26",
@@ -346,296 +340,338 @@
  {
   "datum": "2024-10-25",
   "cas": "18:00",
-  "nazev": "Setkání ke vzniku Československa",
+  "nazev": "Slavnostní setkání ke vzniku ČR",
   "misto": "Hvozdná, Divadlo Hvozdná"
  },
  {
   "datum": "2024-09-07",
   "cas": "17:00",
   "nazev": "Valašské záření",
-  "misto": "Vsetín"
+  "misto": "Vsetín, Dolní náměstí"
  },
  {
   "datum": "2024-09-07",
   "cas": "10:20",
   "nazev": "Podhostýnský festival jídla",
-  "misto": "Bystřice pod Hostýnem"
+  "misto": "Bystřice pod Hostýnem, zámecký park"
  },
  {
   "datum": "2024-08-31",
-  "cas": "18:00",
+  "cas": "17:00",
   "nazev": "Pá pá prázdniny",
   "misto": "Fryšták, fotbalové hřiště"
  },
  {
   "datum": "2024-08-24",
-  "cas": "17:00",
+  "cas": "9:00",
   "nazev": "Svatba",
-  "misto": "Provodov"
+  "misto": "Pozlovice"
  },
  {
   "datum": "2024-08-11",
   "cas": "16:00",
   "nazev": "Kolonádní koncert",
-  "misto": "Luhačovice"
+  "misto": "Luhačovice, Lázeňské náměstí"
  },
  {
   "datum": "2024-05-23",
-  "cas": "18:00",
+  "cas": "16:00",
   "nazev": "Otevírání Slunečních lázní",
-  "misto": "Luhačovice"
+  "misto": "Luhačovice, Sluneční lázně"
  },
  {
   "datum": "2024-05-11",
-  "cas": "",
+  "cas": "9:45",
   "nazev": "Otevírání pramenů",
   "misto": "Luhačovice"
  },
  {
   "datum": "2024-04-30",
-  "cas": "",
+  "cas": "19:00",
   "nazev": "Pálení čarodějnic",
   "misto": "Zlín-Štípa, základní škola"
  },
  {
   "datum": "2024-04-07",
-  "cas": "",
+  "cas": "17:00",
   "nazev": "Tradiční lidová pouť",
-  "misto": "Zlín-Louky"
+  "misto": "Zlín-Louky, náves"
  },
  {
   "datum": "2024-04-05",
-  "cas": "",
+  "cas": "19:00",
   "nazev": "Soukromá oslava",
   "misto": "Veselá"
  },
  {
   "datum": "2024-03-22",
-  "cas": "",
+  "cas": "19:00",
   "nazev": "Koncert v Kavárně Továrně",
   "misto": "Zlín, Kavárna Továrna",
   "album": "kavarna-tovarna-zlin"
  },
  {
   "datum": "2024-03-02",
-  "cas": "",
+  "cas": "14:30",
   "nazev": "Soukromá oslava",
   "misto": "Zlín-Kostelec"
  },
  {
   "datum": "2024-02-03",
-  "cas": "",
+  "cas": "13:30",
   "nazev": "Lešetínský fašank",
-  "misto": "Zlín"
+  "misto": "Zlín, ulice Lešetín I"
  },
  {
   "datum": "2023-12-31",
-  "cas": "",
+  "cas": "15:45",
   "nazev": "Koledy u kostela",
-  "misto": "Hvozdná"
+  "misto": "Hvozdná, před kostelem"
  },
  {
   "datum": "2023-12-09",
-  "cas": "",
+  "cas": "18:30",
   "nazev": "Soukromá oslava",
   "misto": "Slušovice"
  },
  {
   "datum": "2023-12-09",
-  "cas": "",
-  "nazev": "Rozsvěcení vánočního stromku",
+  "cas": "16:00",
+  "nazev": "Rozsvěcení vánočního stromečku",
   "misto": "Fryšták, náměstí Míru"
  },
  {
   "datum": "2023-11-25",
-  "cas": "",
+  "cas": "18:00",
   "nazev": "Poslední leč",
   "misto": "Ublo, Hospoda U Zemské osy"
  },
  {
   "datum": "2023-11-11",
-  "cas": "",
+  "cas": "12:30",
   "nazev": "Svatomartinské trhy",
   "misto": "Vizovice, zámecký park"
  },
  {
   "datum": "2023-08-27",
-  "cas": "",
+  "cas": "18:00",
   "nazev": "Pá pá prázdniny",
   "misto": "Fryšták, fotbalové hřiště"
  },
  {
   "datum": "2023-08-13",
-  "cas": "",
+  "cas": "10:00",
   "nazev": "Kvasická pouť",
   "misto": "Kvasice, zámecký park"
  },
  {
   "datum": "2023-08-12",
-  "cas": "",
-  "nazev": "30 let Hospůdky U Kovárny",
-  "misto": "Zlín"
+  "cas": "17:00",
+  "nazev": "Oslava 30 let Hospůdky U Kovárny",
+  "misto": "Zlín, Hospůdka U Kovárny"
  },
  {
   "datum": "2023-07-23",
-  "cas": "",
+  "cas": "16:30",
   "nazev": "Hudební neděle",
   "misto": "Zlín, zámek"
  },
  {
   "datum": "2023-07-16",
-  "cas": "",
+  "cas": "14:00",
   "nazev": "Busking",
-  "misto": "Luhačovice"
+  "misto": "Luhačovice, lázeňská kolonáda"
  },
  {
   "datum": "2023-07-07",
-  "cas": "",
+  "cas": "11:30",
   "nazev": "Svatba",
   "misto": "Neubuz"
  },
  {
   "datum": "2023-07-04",
-  "cas": "",
+  "cas": "15:00",
   "nazev": "Svatba",
-  "misto": "Trnava"
+  "misto": "Trnava u Zlína"
  },
  {
   "datum": "2023-05-13",
-  "cas": "",
+  "cas": "10:00",
   "nazev": "Otevírání pramenů",
   "misto": "Luhačovice"
  },
  {
   "datum": "2023-04-28",
-  "cas": "",
+  "cas": "18:45",
   "nazev": "Pálení čarodějnic",
   "misto": "Zlín-Štípa, základní škola"
  },
  {
   "datum": "2023-03-26",
-  "cas": "",
+  "cas": "17:00",
   "nazev": "Tradiční lidová pouť",
-  "misto": "Zlín-Louky"
+  "misto": "Zlín-Louky, náves"
  },
  {
   "datum": "2023-02-25",
-  "cas": "",
+  "cas": "19:00",
   "nazev": "Reprezentační ples Zlínska",
-  "misto": "Zlín, Hotel Zlín"
+  "misto": "Zlín, Interhotel"
  },
  {
   "datum": "2022-12-31",
-  "cas": "",
+  "cas": "15:45",
   "nazev": "Koledy u kostela",
-  "misto": "Hvozdná"
+  "misto": "Hvozdná, před kostelem"
  },
  {
   "datum": "2022-12-23",
-  "cas": "",
+  "cas": "16:00",
   "nazev": "Koledy u stromečku",
   "misto": "Hvozdná, u divadla"
  },
  {
   "datum": "2022-11-12",
-  "cas": "",
+  "cas": "17:00",
   "nazev": "Poslední leč",
   "misto": "Ublo, Hospoda U Zemské osy"
  },
  {
   "datum": "2022-11-04",
-  "cas": "",
+  "cas": "19:00",
   "nazev": "Soukromá oslava",
   "misto": "Hvozdná"
  },
  {
   "datum": "2022-10-27",
-  "cas": "",
+  "cas": "18:00",
   "nazev": "Slavnostní zasedání zastupitelstva",
-  "misto": "Hvozdná"
+  "misto": "Hvozdná, Divadlo Hvozdná"
  },
  {
   "datum": "2022-10-02",
-  "cas": "",
+  "cas": "12:30",
   "nazev": "Slavnosti úrody",
   "misto": "Hvozdná"
  },
  {
   "datum": "2022-10-01",
-  "cas": "",
+  "cas": "16:00",
   "nazev": "Soukromá oslava",
   "misto": "Provodov"
  },
  {
   "datum": "2022-09-16",
-  "cas": "",
+  "cas": "15:00",
   "nazev": "Vystoupení v parku",
-  "misto": "Zlín"
+  "misto": "Zlín, park Komenského"
  },
  {
   "datum": "2022-09-11",
-  "cas": "",
-  "nazev": "Busking na kolonádě",
-  "misto": "Luhačovice"
+  "cas": "12:30",
+  "nazev": "Busking",
+  "misto": "Luhačovice, lázeňská kolonáda"
  },
  {
   "datum": "2022-09-03",
-  "cas": "",
+  "cas": "15:30",
   "nazev": "Svatba",
-  "misto": "Trnava"
+  "misto": "Trnava u Zlína"
  },
  {
-  "datum": "2022-07-30",
-  "cas": "",
+  "datum": "2022-07-31",
+  "cas": "18:15",
   "nazev": "Pařížské léto",
-  "misto": "Strání-Květná"
+  "misto": "Strání-Květná, areál DTJ"
  },
  {
   "datum": "2022-06-10",
-  "cas": "",
+  "cas": "18:00",
   "nazev": "Noc kostelů",
   "misto": "Hvozdná, před kostelem"
  },
  {
   "datum": "2022-06-04",
-  "cas": "",
+  "cas": "12:30",
   "nazev": "Svatba",
   "misto": "Kašava"
  },
  {
   "datum": "2022-05-14",
-  "cas": "",
+  "cas": "9:30",
   "nazev": "Svatba",
   "misto": "Řetechov"
  },
  {
   "datum": "2022-04-29",
-  "cas": "",
+  "cas": "19:50",
   "nazev": "Pálení čarodějnic",
   "misto": "Zlín-Štípa, základní škola"
  },
  {
   "datum": "2021-10-02",
-  "cas": "",
+  "cas": "16:00",
   "nazev": "Oslavy 630 let Štípy",
   "misto": "Zlín-Štípa, Mariánské náměstí"
  },
  {
   "datum": "2021-08-29",
-  "cas": "",
+  "cas": "13:00",
   "nazev": "Barum Czech Rally Zlín",
   "misto": "Zlín, náměstí Míru"
  },
  {
   "datum": "2021-08-15",
-  "cas": "",
+  "cas": "17:00",
   "nazev": "Koncert na louce u divadla",
   "misto": "Hvozdná"
  },
  {
   "datum": "2021-07-10",
-  "cas": "",
+  "cas": "17:00",
   "nazev": "Svatba",
   "misto": "Hvozdná"
+ },
+ {
+  "datum": "2020-09-27",
+  "cas": "18:00",
+  "nazev": "Soukromá oslava",
+  "misto": "Hvozdná"
+ },
+ {
+  "datum": "2020-08-23",
+  "cas": "17:00",
+  "nazev": "Koncert na louce u divadla",
+  "misto": "Hvozdná"
+ },
+ {
+  "datum": "2020-08-15",
+  "cas": "17:00",
+  "nazev": "Soukromá oslava",
+  "misto": "Slušovice"
+ },
+ {
+  "datum": "2020-07-05",
+  "cas": "13:00",
+  "nazev": "Otevření prodejny OXALIS",
+  "misto": "Luhačovice, lázeňská kolonáda"
+ },
+ {
+  "datum": "2020-06-28",
+  "cas": "9:15",
+  "nazev": "První veřejné vystoupení",
+  "misto": "Hvozdná, kavárna Mezi Dveřmi"
+ },
+ {
+  "datum": "2020-03-07",
+  "cas": "15:00",
+  "nazev": "Soukromá oslava",
+  "misto": "Lukov"
+ },
+ {
+  "datum": "2020-02-15",
+  "cas": "14:00",
+  "nazev": "Soukromá oslava",
+  "misto": "Zlín-Kostelec"
  }
 ]

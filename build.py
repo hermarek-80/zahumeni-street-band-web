@@ -101,7 +101,6 @@ def maly(k): return f'<li data-den="{k["datum"]}"><b>{kratce(k)}</b> <span>'+(f'
 roky=[]
 for r in sorted({k['datum'][:4] for k in K if k['datum']<DNES},reverse=True):
     roky.append(f'<section class="rok" data-rok="{r}"><h3>{r}</h3><ol>'+'\n'.join(maly(k) for k in K if k['datum'][:4]==r and k['datum']<DNES)+'</ol></section>')
-roky.append('<section class="rok"><h3>2020</h3><p>Prvních sedm vystoupení. Poprvé jsme před lidmi hráli v létě na zahradě u fary ve Hvozdné, bez ozvučení.</p></section>')
 def ldk(k):
     d={"@type":"MusicEvent","name":f"Záhumení Street Band: {k['nazev']}","startDate":k['datum']+('T'+k['cas'][:5].zfill(5) if k['cas'] else ''),"eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":k['misto'],"address":k['misto']},"performer":{"@type":"MusicGroup","name":"Záhumení Street Band","url":WEB},"image":WEB+"img/louka-1200.jpg"}
     if k.get('detail'): d['url']=WEB+'event/'+k['detail']+'/'
@@ -154,11 +153,11 @@ stranka('o-nas/','O kapele, Záhumení Street Band z Hvozdné','Jak vznikla dixi
 <h2>Od prvních sedmi hraní ke stovce</h2>
 <ol>
 <li><b>2019</b><p>V prosinci zakládáme kapelu.</p></li>
-<li><b>2020</b><p>V létě hrajeme poprvé před lidmi, na zahradě u fary ve Hvozdné. Bez ozvučení a s nejmladším členem, kterému bylo třináct. Do konce roku stihneme sedm vystoupení.</p></li>
-<li><b>2022</b><p>Jedeme si jen tak zahrát na kolonádu do Luhačovic. Od té doby nás tam zvou každý rok.</p></li>
+<li><b>2020</b><p>V únoru hrajeme poprvé, na soukromé oslavě. První veřejné vystoupení máme 28. června na zahradě u fary ve Hvozdné. Bez ozvučení a s nejmladším členem, kterému bylo třináct. Do konce září jich stihneme sedm.</p></li>
+<li><b>2022</b><p>V září si jedeme jen tak zahrát na kolonádu do Luhačovic. Od té doby nás tam zvou každý rok.</p></li>
 <li><b>2024</b><p>V listopadu natáčíme ve zlínském Studiu V první EP.</p></li>
 <li><b>2025</b><p>V restauraci Na Pinduli potkáváme Ivana Mládka a zpívá s námi Brno je zlatá loď. V srpnu křtíme ve Hvozdné <a href="{{R}}ep-na-prahu-new-orleans/">EP Na Prahu New Orleans</a>.</p></li>
-<li><b>2026</b><p>V dubnu hrajeme na Mládkově <a href="{{R}}event/vernisaz-ivan-mladek/">vernisáži v Praze</a>, v červenci podruhé na <a href="{{R}}event/letni-koncert-zahumeni-street-band/">Lovce</a> a v říjnu na <a href="{{R}}event/kristian-sebek-a-slawinski-orchestra-na-turne/">turné s Kristiánem Šebkem</a>. Zlínský koncert 24. října je náš stý. Pro Divadlo Hvozdná natáčíme hudbu k inscenaci Je třeba zabít Sekala.</p></li>
+<li><b>2026</b><p>V dubnu hrajeme na Mládkově <a href="{{R}}event/vernisaz-ivan-mladek/">vernisáži v Praze</a>, v červenci podruhé na <a href="{{R}}event/letni-koncert-zahumeni-street-band/">Lovce</a> a v říjnu na <a href="{{R}}event/kristian-sebek-a-slawinski-orchestra-na-turne/">turné s Kristiánem Šebkem</a>. Téhož měsíce máme za sebou sté vystoupení. Pro Divadlo Hvozdná natáčíme hudbu k inscenaci Je třeba zabít Sekala.</p></li>
 </ol>
 </section>
 <section class="kdo" id="clenove">
@@ -177,7 +176,7 @@ for c in CLEN:
 pocet=sum(len(g['skladby']) for g in REP)
 stranka('repertoar/','Repertoár, tradiční jazz a české písničky','Skladby, které hraje Záhumení Street Band: klasika z New Orleans, swing, Ježek i Mládek.',f'''<section class="rep">
 <div class="rep-uvod"><h1>Co hrajeme</h1><p>Máme nacvičeno {pocet} skladeb a pořád přidáváme. Většinu aranžuje David Dominik. U skladeb se zlatým odkazem si můžete rovnou poslechnout naši nahrávku.</p></div>
-{''.join(f'<section><h2>{E(g["skupina"])}</h2><ol>'+''.join(f'<li><strong>{E(x["nazev"])}</strong> <span>{E(x["autor"])}{", " if x["autor"] and x["rok"] else ""}{x["rok"]}</span>'+(f' <a href="https://www.youtube.com/watch?v={A(x["youtube"])}"{VEN} aria-label="Poslechnout {A(x["nazev"])}">Poslechnout</a>' if x['youtube'] else '')+'</li>' for x in g['skladby'])+'</ol></section>' for g in REP)}
+{''.join(f'<section><h2>{E(g["skupina"])}</h2><ol>'+''.join(f'<li><strong{" class=dlouhy" if len(x["nazev"])>36 else ""}>{E(x["nazev"])}</strong> <span>{E(x["autor"])}{", " if x["autor"] and x["rok"] else ""}{x["rok"]}</span>'+(f' <a href="https://www.youtube.com/watch?v={A(x["youtube"])}"{VEN} aria-label="Poslechnout {A(x["nazev"])}">Poslechnout</a>' if x['youtube'] else '')+'</li>' for x in g['skladby'])+'</ol></section>' for g in REP)}
 </section>''')
 
 # --- EP
@@ -218,7 +217,7 @@ stranka('pro-poradatele/','Pro pořadatele, dixieland na vaši akci','Dixielando
 </section>
 <section class="fakta" aria-label="Informace o vystoupení">
 <dl><dt>Obsazení</dt><dd>Pozoun, dvě trumpety, klarinet, tuba, banjo, klavír a bicí.</dd>
-<dt>Program</dt><dd>Hodina, dvě nebo tři. Vybíráme z více než 50 skladeb podle typu akce i publika. <a href="{{R}}repertoar/">Náš repertoár</a></dd>
+<dt>Program</dt><dd>Hodina, dvě nebo tři. Vybíráme z více než 40 skladeb podle typu akce i publika. <a href="{{R}}repertoar/">Náš repertoár</a></dd>
 <dt>Zvuk</dt><dd>Ozvučení můžeme zajistit sami. Disponujeme vlastní aparaturou pro ozvučení menších akcí a oslav. Pokud máte vlastního zvukaře, zde je <a href="{{R}}soubory/stage-plan-zsb-2026.pdf"{VEN}>stage plán ke stažení</a>.</dd>
 <dt>Kde jsme hráli</dt><dd>Sono Centrum Brno, Parkhotel Plzeň, Galerie Portheimka v Praze, Městské divadlo Zlín, Kongresové centrum Zlín, FEDO Zlín, Barum Czech Rally Zlín, Otevírání pramenů Luhačovice, Valašské záření Vsetín a další. <a href="{{R}}kdy-hrajeme/">Kompletní přehled koncertů</a></dd></dl></section>''')
 

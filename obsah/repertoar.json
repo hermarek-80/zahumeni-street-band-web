@@ -10,7 +10,7 @@
    },
    {
     "nazev": "Tiger Rag",
-    "autor": "Original Dixieland Jazz Band",
+    "autor": "Nick LaRocca",
     "rok": "1917",
     "youtube": "YBv7iDwkvSM"
    },
@@ -93,7 +93,7 @@
     "youtube": ""
    },
    {
-    "nazev": "Miss New Orleans",
+    "nazev": "Do You Know What It Means to Miss New Orleans",
     "autor": "Louis Alter",
     "rok": "1947",
     "youtube": ""
@@ -212,12 +212,6 @@
     "youtube": ""
    },
    {
-    "nazev": "Dáša Nováková",
-    "autor": "Ivan Mládek",
-    "rok": "1976",
-    "youtube": ""
-   },
-   {
     "nazev": "Praha – Prčice",
     "autor": "Ivan Mládek",
     "rok": "1976",
@@ -248,12 +242,6 @@
     "youtube": ""
    },
    {
-    "nazev": "Krajina posedlá tmou",
-    "autor": "Jiří Suchý",
-    "rok": "1965",
-    "youtube": ""
-   },
-   {
     "nazev": "Docela všední, obyčejný den",
     "autor": "Jan Hammer",
     "rok": "",
@@ -269,23 +257,6 @@
     "nazev": "Škoda lásky (Beer Barrel Polka)",
     "autor": "Jaromír Vejvoda",
     "rok": "1927",
-    "youtube": ""
-   }
-  ]
- },
- {
-  "skupina": "A občas i tohle",
-  "skladby": [
-   {
-    "nazev": "You’ve Got a Friend in Me",
-    "autor": "Randy Newman",
-    "rok": "1996",
-    "youtube": ""
-   },
-   {
-    "nazev": "Girls, Girls, Girls",
-    "autor": "Georg Kajanus",
-    "rok": "",
     "youtube": ""
    }
   ]

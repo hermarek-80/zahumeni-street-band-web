@@ -99,6 +99,7 @@ dialog.foto{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;pa
 .rep li{display:grid;grid-template-columns:minmax(0,1fr) 385px 110px;gap:0 18px;align-items:center;height:60px;border-top:1px solid #b9b9b9}.rep li strong{font:400 clamp(21px,2.1vw,36px)/1.1 "Abril Fatface",serif;white-space:nowrap}.rep li span{font-size:16px;white-space:nowrap}.rep li a{font-weight:700;text-align:right}
 @media(max-width:1300px){.rep section{grid-template-columns:minmax(0,1fr)}.rep section h2{position:static}}
 @media(max-width:1000px){.rep li{grid-template-columns:minmax(0,1fr) auto;align-content:center;height:78px}.rep li strong{grid-column:1/-1;font-size:28px}.rep li a{grid-row:2;grid-column:2}}
+.rep li .dlouhy{font-size:clamp(17px,1.55vw,30px)}@media(max-width:1000px){.rep li .dlouhy{font-size:24px}}@media(max-width:820px){.rep li .dlouhy{font-size:clamp(13px,3.75vw,24px)}}
 /* ---------- EP ---------- */
 .ep h1{margin:0;font:400 clamp(46px,6vw,92px)/1 "Abril Fatface",serif!important}.pod .obal{margin-top:0}.pod .ep{padding-top:72px;padding-bottom:110px}.pod .ep-text{padding-top:0}
 .vznik{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:#fff;color:#111}.vznik>img{width:100%;height:100%;min-height:520px;object-fit:cover;object-position:62% 50%}.vznik>div{padding:80px var(--okraj) 80px clamp(20px,5vw,72px)}.vznik h2{margin:0 0 18px;font-size:clamp(30px,3vw,46px)}.vznik p{margin:0 0 30px;font-size:20px}
