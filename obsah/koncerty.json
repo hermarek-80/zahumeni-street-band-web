@@ -332,6 +332,12 @@
   "misto": "Ublo, Hospoda U Zemské osy"
  },
  {
+  "datum": "2024-12-07",
+  "cas": "11:00",
+  "nazev": "Mikulášský jarmark",
+  "misto": "Fryšták, náměstí"
+ },
+ {
   "datum": "2024-10-26",
   "cas": "18:00",
   "nazev": "Koncert v Kavárně Továrně",
@@ -563,7 +569,7 @@
  {
   "datum": "2022-09-16",
   "cas": "15:00",
-  "nazev": "Vystoupení v parku",
+  "nazev": "Předvolební vystoupení v parku",
   "misto": "Zlín, park Komenského"
  },
  {
